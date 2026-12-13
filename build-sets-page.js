@@ -33,7 +33,8 @@ function parseReport(file) {
     trades:  num(grab(/Total Trades:\s*(\d+)/)),
     winPct:  num(grab(/Profit Trades \(% of total\):\s*\d+ \(([\d.]+)%\)/)),
     sharpe:  num(grab(/Sharpe Ratio:\s*([\d.]+)/)),
-    deposit: num(grab(/Initial Deposit:\s*([\d .,]+)/))
+    deposit: num(grab(/Initial Deposit:\s*([\d .,]+)/)),
+    period:  grab(/Period:\s*\S+\s*\(([^)]+)\)/)
   };
 }
 
@@ -87,6 +88,18 @@ const card = s => {
   const meter = Math.min(100, (s.dd / 32) * 100).toFixed(1);
   const title = `${s.monthly}% / month · ${s.dd}% max DD`;
   const st = s.stats || {};
+  const deposit = (st.deposit && st.deposit > 0) ? st.deposit : 1000;
+  // minimum capital = the worst drawdown in money + a 40% buffer
+  // (e.g. $1,000 balance with 5% max DD = $50 -> $70 minimum)
+  const minCap = Math.ceil((deposit * s.dd / 100 * 1.4) / 10) * 10;
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const shortPeriod = (function (p) {
+    if (!p) return '--';
+    const m = p.match(/(\d{4})\.(\d{2})\.\d{2}\s*-\s*(\d{4})\.(\d{2})\.\d{2}/);
+    if (!m) return p;
+    const a = MON[(+m[2]) - 1], b = MON[(+m[4]) - 1];
+    return m[1] === m[3] ? a + '-' + b + ' ' + m[1] : a + ' ' + m[1] + ' - ' + b + ' ' + m[3];
+  })(st.period);
   const net = (st.net === null || st.net === undefined) ? null : st.net;
   const netTxt = net === null ? '--' : (net >= 0 ? '+$' : '-$') + Math.abs(net).toLocaleString('en-US', { maximumFractionDigits: 2 });
   const pfTxt = st.pf != null ? st.pf.toFixed(2) : '--';
@@ -109,10 +122,15 @@ const card = s => {
               <div class="sf-cell"><span>Profit Factor</span><b>${pfTxt}</b></div>
               <div class="sf-cell"><span>Trades</span><b>${tradesTxt}</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>${winTxt}</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$${deposit.toLocaleString('en-US')}</b></div>
+              <div class="sf-cell" title="${esc(st.period || '')}"><span>Test Period</span><b>${shortPeriod}</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+${s.total}%</b></span>
-              <span class="sf-risk ${risk.cls}">${risk.label}</span>
+              <span class="sf-tags">
+                <span class="sf-risk ${risk.cls}">${risk.label}</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($${deposit.toLocaleString('en-US')} backtest balance x ${s.dd}% max DD).">Min $${minCap.toLocaleString('en-US')}</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/${s.setName}" download="BreakoutEA-${s.setName}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -214,6 +232,9 @@ const html = `<!DOCTYPE html>
     .featured-set .fs-nums b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--green); margin-bottom: 2px; }
     .featured-set .fs-nums .dd b { color: var(--red); }
     .featured-set .fs-actions { display: flex; flex-direction: column; gap: 8px; }
+    .featured-set .fs-graph { grid-column: 1 / -1; margin: 6px 0 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(28,222,168,0.25); background: #030D18; }
+    .featured-set .fs-graph img { display: block; width: 100%; height: auto; }
+    .featured-set .fs-graph figcaption { padding: 8px 12px; font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); border-top: 1px solid rgba(28,222,168,0.12); }
     .btn-solid, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: 0.25s; white-space: nowrap; }
     .btn-solid { color: #02120D; background: linear-gradient(135deg, #8CF7D6, #1CDEA8 60%, #0FA67D); box-shadow: 0 6px 20px rgba(28,222,168,0.22); }
     .btn-solid:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -263,6 +284,8 @@ const html = `<!DOCTYPE html>
     .sf-risk.low { color: #16F080; background: rgba(22,240,128,0.07); border: 1px solid rgba(22,240,128,0.28); }
     .sf-risk.mid { color: #F2C875; background: rgba(242,200,117,0.07); border: 1px solid rgba(242,200,117,0.28); }
     .sf-risk.high { color: #FF7A6B; background: rgba(255,77,98,0.07); border: 1px solid rgba(255,77,98,0.3); }
+    .sf-tags { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .sf-mincap { padding: 2px 7px; border-radius: 5px; font-family: 'Inter', sans-serif; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8CF7D6; background: rgba(28,222,168,0.08); border: 1px solid rgba(28,222,168,0.3); white-space: nowrap; }
     .sf-dl { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 2px; padding: 9px; border-radius: 8px; color: #8CF7D6; border: 1px solid rgba(28,222,168,0.28); background: rgba(28,222,168,0.05); font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: 0.25s; }
     .sf-dl:hover { border-color: var(--line); background: rgba(28,222,168,0.12); color: #C8FFEA; }
 
@@ -325,21 +348,27 @@ const html = `<!DOCTYPE html>
     ${feat ? `
     <div class="featured-set">
       <div>
-        <span class="fs-badge"><i></i>Featured · 10-Month Test</span>
-        <h2>Balanced 10-Month Preset</h2>
+        <span class="fs-badge"><i></i>Top set file</span>
+        <h2>Top and best set file</h2>
         <p>The full-year real-tick test: average ~9% per month, minimum ~2% per month, only 4.08% max equity drawdown - the profile I use as the default recommendation.</p>
         <div class="fs-nums">
           <span><b>9%</b>Avg / month</span>
           <span><b>+179.6%</b>Total return</span>
           <span class="dd"><b>4.08%</b>Max drawdown</span>
+          <span><b>$60</b>Min capital</span>
           <span><b>5.14</b>Profit factor</span>
           <span><b>78.7%</b>Win rate</span>
+          <span><b>$1,000</b>Start balance</span>
+          <span><b>Jan-Dec 2026</b>Test period</span>
         </div>
       </div>
       <div class="fs-actions">
         <a class="btn-solid" href="breakout-set-files/${feat.setName}" download="BreakoutEA-${feat.setName}">Download .set</a>
-        ${feat.pngName ? `<a class="btn-ghost" href="breakout-set-files/${feat.pngName}" target="_blank" rel="noopener">View graph</a>` : ''}
       </div>
+      ${feat.pngName ? `<figure class="fs-graph">
+        <img src="breakout-set-files/${feat.pngName}" alt="Equity curve - Top set file, 10-month real-tick backtest" loading="lazy">
+        <figcaption>Equity curve · 10-month real-tick backtest · XAUUSD</figcaption>
+      </figure>` : ''}
     </div>` : ''}
 
     <div class="toolbar">

@@ -90,6 +90,9 @@
     .featured-set .fs-nums b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; color: var(--green); margin-bottom: 2px; }
     .featured-set .fs-nums .dd b { color: var(--red); }
     .featured-set .fs-actions { display: flex; flex-direction: column; gap: 8px; }
+    .featured-set .fs-graph { grid-column: 1 / -1; margin: 6px 0 0; border-radius: 12px; overflow: hidden; border: 1px solid rgba(28,222,168,0.25); background: #030D18; }
+    .featured-set .fs-graph img { display: block; width: 100%; height: auto; }
+    .featured-set .fs-graph figcaption { padding: 8px 12px; font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); border-top: 1px solid rgba(28,222,168,0.12); }
     .btn-solid, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: 0.25s; white-space: nowrap; }
     .btn-solid { color: #02120D; background: linear-gradient(135deg, #8CF7D6, #1CDEA8 60%, #0FA67D); box-shadow: 0 6px 20px rgba(28,222,168,0.22); }
     .btn-solid:hover { filter: brightness(1.08); transform: translateY(-1px); }
@@ -139,6 +142,8 @@
     .sf-risk.low { color: #16F080; background: rgba(22,240,128,0.07); border: 1px solid rgba(22,240,128,0.28); }
     .sf-risk.mid { color: #F2C875; background: rgba(242,200,117,0.07); border: 1px solid rgba(242,200,117,0.28); }
     .sf-risk.high { color: #FF7A6B; background: rgba(255,77,98,0.07); border: 1px solid rgba(255,77,98,0.3); }
+    .sf-tags { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .sf-mincap { padding: 2px 7px; border-radius: 5px; font-family: 'Inter', sans-serif; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8CF7D6; background: rgba(28,222,168,0.08); border: 1px solid rgba(28,222,168,0.3); white-space: nowrap; }
     .sf-dl { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 2px; padding: 9px; border-radius: 8px; color: #8CF7D6; border: 1px solid rgba(28,222,168,0.28); background: rgba(28,222,168,0.05); font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: 0.25s; }
     .sf-dl:hover { border-color: var(--line); background: rgba(28,222,168,0.12); color: #C8FFEA; }
 
@@ -201,21 +206,27 @@
     
     <div class="featured-set">
       <div>
-        <span class="fs-badge"><i></i>Featured · 10-Month Test</span>
-        <h2>Balanced 10-Month Preset</h2>
+        <span class="fs-badge"><i></i>Top set file</span>
+        <h2>Top and best set file</h2>
         <p>The full-year real-tick test: average ~9% per month, minimum ~2% per month, only 4.08% max equity drawdown - the profile I use as the default recommendation.</p>
         <div class="fs-nums">
           <span><b>9%</b>Avg / month</span>
           <span><b>+179.6%</b>Total return</span>
           <span class="dd"><b>4.08%</b>Max drawdown</span>
+          <span><b>$60</b>Min capital</span>
           <span><b>5.14</b>Profit factor</span>
           <span><b>78.7%</b>Win rate</span>
+          <span><b>$1,000</b>Start balance</span>
+          <span><b>Jan-Dec 2026</b>Test period</span>
         </div>
       </div>
       <div class="fs-actions">
         <a class="btn-solid" href="breakout-set-files/featured-10m.set" download="BreakoutEA-featured-10m.set">Download .set</a>
-        <a class="btn-ghost" href="breakout-set-files/featured-10m.png" target="_blank" rel="noopener">View graph</a>
       </div>
+      <figure class="fs-graph">
+        <img src="breakout-set-files/featured-10m.png" alt="Equity curve - Top set file, 10-month real-tick backtest" loading="lazy">
+        <figcaption>Equity curve · 10-month real-tick backtest · XAUUSD</figcaption>
+      </figure>
     </div>
 
     <div class="toolbar">
@@ -254,10 +265,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.36</b></div>
               <div class="sf-cell"><span>Trades</span><b>40</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+143.2%</b></span>
-              <span class="sf-risk high">Aggressive</span>
+              <span class="sf-tags">
+                <span class="sf-risk high">Aggressive</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 30.6% max DD).">Min $430</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi23.9-total143.2-dd30.6.set" download="BreakoutEA-roi23.9-total143.2-dd30.6.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -281,10 +297,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.36</b></div>
               <div class="sf-cell"><span>Trades</span><b>40</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+71.6%</b></span>
-              <span class="sf-risk high">Aggressive</span>
+              <span class="sf-tags">
+                <span class="sf-risk high">Aggressive</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 20% max DD).">Min $280</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi11.9-total71.6-dd20.set" download="BreakoutEA-roi11.9-total71.6-dd20.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -308,10 +329,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.98</b></div>
               <div class="sf-cell"><span>Trades</span><b>133</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.2%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+66.7%</b></span>
-              <span class="sf-risk mid">Balanced</span>
+              <span class="sf-tags">
+                <span class="sf-risk mid">Balanced</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 5.6% max DD).">Min $80</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi11.1-total66.7-dd5.6.set" download="BreakoutEA-roi11.1-total66.7-dd5.6.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -335,10 +361,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.36</b></div>
               <div class="sf-cell"><span>Trades</span><b>40</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+57.3%</b></span>
-              <span class="sf-risk high">Aggressive</span>
+              <span class="sf-tags">
+                <span class="sf-risk high">Aggressive</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 17.1% max DD).">Min $240</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi9.5-total57.3-dd17.1.set" download="BreakoutEA-roi9.5-total57.3-dd17.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -362,10 +393,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.98</b></div>
               <div class="sf-cell"><span>Trades</span><b>133</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.2%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+44.4%</b></span>
-              <span class="sf-risk mid">Balanced</span>
+              <span class="sf-tags">
+                <span class="sf-risk mid">Balanced</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 4% max DD).">Min $60</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi7.4-total44.4-dd4.set" download="BreakoutEA-roi7.4-total44.4-dd4.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -389,10 +425,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.36</b></div>
               <div class="sf-cell"><span>Trades</span><b>40</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+43%</b></span>
-              <span class="sf-risk high">Aggressive</span>
+              <span class="sf-tags">
+                <span class="sf-risk high">Aggressive</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 13.7% max DD).">Min $200</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi7.2-total43-dd13.7.set" download="BreakoutEA-roi7.2-total43-dd13.7.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -416,10 +457,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.36</b></div>
               <div class="sf-cell"><span>Trades</span><b>40</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+28.6%</b></span>
-              <span class="sf-risk mid">Balanced</span>
+              <span class="sf-tags">
+                <span class="sf-risk mid">Balanced</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 9.8% max DD).">Min $140</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.8-total28.6-dd9.8.set" download="BreakoutEA-roi4.8-total28.6-dd9.8.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -443,10 +489,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>6.06</b></div>
               <div class="sf-cell"><span>Trades</span><b>161</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+28.7%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.1% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.8-total28.7-dd2.1.set" download="BreakoutEA-roi4.8-total28.7-dd2.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -470,10 +521,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.72</b></div>
               <div class="sf-cell"><span>Trades</span><b>164</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>70.7%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+27.1%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.1% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.5-total27.1-dd2.1.set" download="BreakoutEA-roi4.5-total27.1-dd2.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -497,10 +553,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.07</b></div>
               <div class="sf-cell"><span>Trades</span><b>174</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>71.8%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+27.2%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.1% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.5-total27.2-dd2.1.set" download="BreakoutEA-roi4.5-total27.2-dd2.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -524,10 +585,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>5.99</b></div>
               <div class="sf-cell"><span>Trades</span><b>130</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>75.4%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+26.2%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.9% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.4-total26.2-dd1.9.set" download="BreakoutEA-roi4.4-total26.2-dd1.9.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -551,10 +617,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>3.98</b></div>
               <div class="sf-cell"><span>Trades</span><b>164</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>71.3%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+26.2%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.2% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.4-total26.2-dd2.2.set" download="BreakoutEA-roi4.4-total26.2-dd2.2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -578,10 +649,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.35</b></div>
               <div class="sf-cell"><span>Trades</span><b>174</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>82.8%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+26.5%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.1% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.4-total26.5-dd2.1.set" download="BreakoutEA-roi4.4-total26.5-dd2.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -605,10 +681,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.13</b></div>
               <div class="sf-cell"><span>Trades</span><b>174</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>77.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+26.1%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.1% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.3-total26.1-dd2.1.set" download="BreakoutEA-roi4.3-total26.1-dd2.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -632,10 +713,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>3.64</b></div>
               <div class="sf-cell"><span>Trades</span><b>174</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>66.7%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+25%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.3% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4.2-total25-dd2.3.set" download="BreakoutEA-roi4.2-total25-dd2.3.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -659,10 +745,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.46</b></div>
               <div class="sf-cell"><span>Trades</span><b>136</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>73.5%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+23.9%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.9% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4-total23.9-dd1.9.set" download="BreakoutEA-roi4-total23.9-dd1.9.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -686,10 +777,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>3.70</b></div>
               <div class="sf-cell"><span>Trades</span><b>174</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>71.8%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+23.9%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.4% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi4-total23.9-dd2.4.set" download="BreakoutEA-roi4-total23.9-dd2.4.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -713,10 +809,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>5.43</b></div>
               <div class="sf-cell"><span>Trades</span><b>115</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.2%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+23.2%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.8% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.9-total23.2-dd1.8.set" download="BreakoutEA-roi3.9-total23.2-dd1.8.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -740,10 +841,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.97</b></div>
               <div class="sf-cell"><span>Trades</span><b>174</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>71.3%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+23.3%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.1% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.9-total23.3-dd2.1.set" download="BreakoutEA-roi3.9-total23.3-dd2.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -767,10 +873,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>5.71</b></div>
               <div class="sf-cell"><span>Trades</span><b>115</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>84.3%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+22.1%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.7% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.7-total22.1-dd1.7.set" download="BreakoutEA-roi3.7-total22.1-dd1.7.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -794,10 +905,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.99</b></div>
               <div class="sf-cell"><span>Trades</span><b>133</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.2%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+22.2%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.2% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.7-total22.2-dd2.2.set" download="BreakoutEA-roi3.7-total22.2-dd2.2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -821,10 +937,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>5.15</b></div>
               <div class="sf-cell"><span>Trades</span><b>133</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>76.7%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+21.3%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.3% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.6-total21.3-dd2.3.set" download="BreakoutEA-roi3.6-total21.3-dd2.3.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -848,10 +969,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>4.89</b></div>
               <div class="sf-cell"><span>Trades</span><b>124</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>71.8%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+21.4%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.3% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.6-total21.4-dd2.3.set" download="BreakoutEA-roi3.6-total21.4-dd2.3.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -875,10 +1001,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>5.48</b></div>
               <div class="sf-cell"><span>Trades</span><b>115</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.9%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+21.9%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.7% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.6-total21.9-dd1.7.set" download="BreakoutEA-roi3.6-total21.9-dd1.7.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -902,10 +1033,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>5.62</b></div>
               <div class="sf-cell"><span>Trades</span><b>115</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>93.9%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+20.9%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.7% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.5-total20.9-dd1.7.set" download="BreakoutEA-roi3.5-total20.9-dd1.7.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -929,10 +1065,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>3.85</b></div>
               <div class="sf-cell"><span>Trades</span><b>137</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>70.8%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+20%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.3% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.3-total20-dd2.3.set" download="BreakoutEA-roi3.3-total20-dd2.3.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -956,10 +1097,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.68</b></div>
               <div class="sf-cell"><span>Trades</span><b>158</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>73.4%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+19%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.2-total19-dd2.set" download="BreakoutEA-roi3.2-total19-dd2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -983,10 +1129,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.93</b></div>
               <div class="sf-cell"><span>Trades</span><b>147</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>74.2%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+19.2%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.2-total19.2-dd2.set" download="BreakoutEA-roi3.2-total19.2-dd2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1010,10 +1161,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.90</b></div>
               <div class="sf-cell"><span>Trades</span><b>149</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.5%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+18.5%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 1.7% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.1-total18.5-dd1.7.set" download="BreakoutEA-roi3.1-total18.5-dd1.7.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1037,10 +1193,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.65</b></div>
               <div class="sf-cell"><span>Trades</span><b>151</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>73.5%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+18.6%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.2% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.1-total18.6-dd2.2.set" download="BreakoutEA-roi3.1-total18.6-dd2.2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1064,10 +1225,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.73</b></div>
               <div class="sf-cell"><span>Trades</span><b>158</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>76.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+18.8%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi3.1-total18.8-dd2.set" download="BreakoutEA-roi3.1-total18.8-dd2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1091,10 +1257,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.38</b></div>
               <div class="sf-cell"><span>Trades</span><b>165</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>72.7%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+17.7%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2% max DD).">Min $30</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi2.9-total17.7-dd2.set" download="BreakoutEA-roi2.9-total17.7-dd2.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1118,10 +1289,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>1.10</b></div>
               <div class="sf-cell"><span>Trades</span><b>926</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>69.2%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+16.2%</b></span>
-              <span class="sf-risk high">Aggressive</span>
+              <span class="sf-tags">
+                <span class="sf-risk high">Aggressive</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 19.1% max DD).">Min $270</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi2.7-total16.2-dd19.1.set" download="BreakoutEA-roi2.7-total16.2-dd19.1.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1145,10 +1321,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>3.35</b></div>
               <div class="sf-cell"><span>Trades</span><b>116</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>68.1%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+16.3%</b></span>
-              <span class="sf-risk low">Conservative</span>
+              <span class="sf-tags">
+                <span class="sf-risk low">Conservative</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 2.3% max DD).">Min $40</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi2.7-total16.3-dd2.3.set" download="BreakoutEA-roi2.7-total16.3-dd2.3.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1172,10 +1353,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.36</b></div>
               <div class="sf-cell"><span>Trades</span><b>40</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>80.0%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+14.3%</b></span>
-              <span class="sf-risk mid">Balanced</span>
+              <span class="sf-tags">
+                <span class="sf-risk mid">Balanced</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 5.3% max DD).">Min $80</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi2.4-total14.3-dd5.3.set" download="BreakoutEA-roi2.4-total14.3-dd5.3.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1199,10 +1385,15 @@
               <div class="sf-cell"><span>Profit Factor</span><b>2.13</b></div>
               <div class="sf-cell"><span>Trades</span><b>42</b></div>
               <div class="sf-cell"><span>Win Rate</span><b>78.6%</b></div>
+              <div class="sf-cell"><span>Start Balance</span><b>$1,000</b></div>
+              <div class="sf-cell" title="2026.06.01 - 2026.12.01"><span>Test Period</span><b>Jun-Dec 2026</b></div>
             </div>
             <div class="sf-meta">
               <span>Total <b>+14.6%</b></span>
-              <span class="sf-risk mid">Balanced</span>
+              <span class="sf-tags">
+                <span class="sf-risk mid">Balanced</span>
+                <span class="sf-mincap" title="Minimum capital = worst drawdown in money + 40% buffer ($1,000 backtest balance x 5.4% max DD).">Min $80</span>
+              </span>
             </div>
             <a class="sf-dl" href="breakout-set-files/roi2.4-total14.6-dd5.4.set" download="BreakoutEA-roi2.4-total14.6-dd5.4.set">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
