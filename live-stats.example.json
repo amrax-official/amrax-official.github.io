@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-11T10:30:00Z",
+  "source": "MT5 Python bridge",
+  "accounts": {
+    "253724199": {
+      "server": "Exness-MT5Real34",
+      "currency": "USD",
+      "unit": "cents",
+      "balance": 18200.0,
+      "equity": 18442.5,
+      "day":   { "profit": 1425.0, "trades": 3,  "wins": 2,  "losses": 1 },
+      "month": { "profit": 3800.0, "trades": 34, "wins": 24, "losses": 10 },
+      "total": { "profit": 8200.0, "trades": 210, "wins": 160, "losses": 50 }
+    },
+    "458133346": {
+      "server": "Exness-MT5Real50",
+      "currency": "USD",
+      "unit": "cents",
+      "balance": 2000.0,
+      "equity": 2035.0,
+      "day":   { "profit": 350.0, "trades": 2, "wins": 1, "losses": 1 },
+      "month": { "profit": 900.0, "trades": 12, "wins": 8, "losses": 4 },
+      "total": { "profit": 1500.0, "trades": 40, "wins": 26, "losses": 14 }
+    }
+  }
+}

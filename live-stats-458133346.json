@@ -1,0 +1,31 @@
+{
+  "updated": "2026-12-11T17:30:05Z",
+  "source": "MT5 VPS bridge",
+  "accounts": {
+    "458133346": {
+      "server": "Exness-MT5Real50",
+      "currency": "USC",
+      "unit": "cents",
+      "balance": 2114.1,
+      "equity": 2114.1,
+      "day": {
+        "profit": -13.1,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1
+      },
+      "month": {
+        "profit": 114.1,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1
+      },
+      "total": {
+        "profit": 114.1,
+        "trades": 4,
+        "wins": 3,
+        "losses": 1
+      }
+    }
+  }
+}

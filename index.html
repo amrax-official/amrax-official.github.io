@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-active="breakout">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
@@ -7,9 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>AMRAX v2.0 — Institutional EA | Automated Forex Trading</title>
-  <meta name="description" content="AMRAX v2.0 — Fully-automated institutional-grade Expert Advisor for MetaTrader 5. Risk-based .set profiles, verified real-tick backtests and live accounts. Start trading today." />
-  <meta name="keywords" content="AMRAX, forex EA, MetaTrader 5, automated trading, institutional EA, expert advisor, gold trading, XAUUSD" />
+  <title>AMRAX &amp; Breakout EA — EA Suite | MT5 Expert Advisors</title>
+  <meta name="description" content="EA Suite by Ahmad Khan: AMRAX v2.0 and Breakout EA v1.0 — fully-automated MetaTrader 5 Expert Advisors with verified live investor accounts, set files and free trials." />
+  <meta name="keywords" content="AMRAX, Breakout EA, forex EA, MetaTrader 5, automated trading, expert advisor, breakout strategy, gold trading, XAUUSD" />
   <meta name="author" content="AMRAX Trading Systems" />
 
   <!-- Open Graph / Social Sharing -->
@@ -250,8 +250,8 @@
         0 0 0 1px rgba(193,155,102,0.08);
     }
     @media (max-width: 640px) {
-      nav { top: 92px; }
-      .mobile-menu { top: 168px; }
+      nav { top: 64px; }
+      .mobile-menu { top: 132px; }
     }
     @media (min-width: 768px) { nav { left: 50%; right: auto; width: fit-content; max-width: none; transform: translateX(-50%); padding: 12px 28px; gap: 24px; justify-content: center; flex-wrap: nowrap; } }
 
@@ -1532,7 +1532,7 @@
 
     /* --- Testimonials Grid --- */
     .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1280px; margin: 0 auto; }
-    @media (min-width: 768px) { .testimonials-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 768px) { .testimonials-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); } }
 
     /* --- Individual Testimonial Card --- */
     .testimonial-card {
@@ -1619,12 +1619,14 @@
     @media (min-width: 576px) { .whatsapp-label { display: inline; } }
 
     /* ============================================
-       SCROLLBAR STYLING
+       SCROLLBAR STYLING (accent follows the active site)
     ============================================ */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--obsidian-2); }
-    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+    html[data-active="amrax"]    { --sb-track: #0F0F12; --sb-thumb: #8A6A3A; --sb-thumb-hover: #D9AE63; scrollbar-color: #8A6A3A #0F0F12; }
+    html[data-active="breakout"] { --sb-track: #04111E; --sb-thumb: #117068; --sb-thumb-hover: #1CDEA8; scrollbar-color: #117068 #04111E; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sb-track, #0F0F12); }
+    ::-webkit-scrollbar-thumb { background: var(--sb-thumb, #8A6A3A); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover, #D9AE63); }
 
     /* --- Touch Optimization: Remove 300ms tap delay --- */
     @media (pointer: coarse) {
@@ -1678,7 +1680,7 @@
       .nav-badge { display: inline-block; }
 
       /* -- Hero -- */
-      #hero { padding: 116px 16px 48px; min-height: auto; }
+      #hero { padding: 128px 16px 48px; min-height: auto; }
       .hero-inner { grid-template-columns: 1fr; gap: 40px; }
       .hero-left { text-align: center; }
       .hero-right { order: -1; }
@@ -2364,21 +2366,939 @@
     .amrax-modal-card { max-height: 92vh; border-radius: 16px; }
     .amrax-modal-body { padding: 16px; }
   }
+
+  /* ============================================================
+     EA SUITE SHELL
+     One website · two EA sub-sites as switchable tabs
+  ============================================================ */
+  .subsite { display: none; min-height: 100vh; }
+  .subsite.is-active { display: block; animation: subsiteIn 0.55s cubic-bezier(0.16,1,0.3,1); }
+  /* opacity only: a retained transform would become the containing block
+     for position:fixed navs/modals inside the subsite and break them */
+  @keyframes subsiteIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  body[data-active="amrax"]    { --acc: #D9AE63; --acc-2: #F2D9AC; --acc-dim: #8A6A3A; --acc-glow: rgba(217,174,99,0.42); }
+  body[data-active="breakout"] { --acc: #1CDEA8; --acc-2: #8CF7D6; --acc-dim: #117068; --acc-glow: rgba(28,222,168,0.42); background: #020B16; }
+
+  .suite-bar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
+    height: 56px; display: flex; align-items: center;
+    background: rgba(5, 6, 9, 0.66);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    transition: background 0.4s ease;
+  }
+  .suite-bar::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--acc), transparent);
+    opacity: 0.75; transition: background 0.5s ease;
+  }
+  .suite-bar-inner {
+    width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 16px; height: 100%;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  }
+
+  .suite-brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--text-secondary); }
+  .suite-brand-mark { width: 24px; height: 24px; flex-shrink: 0; color: var(--acc); filter: drop-shadow(0 0 6px var(--acc-glow)); transition: color 0.5s ease; }
+  .suite-brand-name {
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; color: #FFFFFF;
+  }
+  .suite-brand-name b { color: var(--acc); font-weight: 700; transition: color 0.5s ease; }
+  .suite-brand-sub {
+    font-family: 'Inter', sans-serif; font-size: 0.58rem; font-weight: 400; letter-spacing: 0.02em;
+    color: #9BA6B4;
+    padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.12);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+  }
+
+  .suite-tabs {
+    position: relative; display: flex; align-items: stretch; gap: 8px; padding: 3px;
+    width: 100%; min-width: 0; border-radius: 999px;
+  }
+  .suite-tab {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    flex: 1 1 0; min-width: 0;
+    padding: 9px 18px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.025);
+    font-family: 'DM Mono', monospace; font-size: 0.64rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: #C9CDD4; white-space: nowrap;
+    transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .suite-tab:hover { color: #FFFFFF; border-color: rgba(255,255,255,0.26); }
+  .suite-tab.active { color: #03110C; font-weight: 700; border-color: transparent; background: transparent; }
+  .suite-tab.active:hover { color: #03110C; }
+  .suite-tab-ver {
+    font-size: 0.5rem; padding: 1px 5px; border-radius: 4px;
+    background: rgba(255,255,255,0.1); letter-spacing: 0.04em;
+  }
+  .suite-tab.active .suite-tab-ver { background: rgba(0,0,0,0.16); }
+  .suite-tab-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+  .suite-tab.active .suite-tab-dot { box-shadow: none; }
+
+  /* Floating "NEW" marketing badge on the Breakout tab */
+  .suite-tab-new {
+    position: absolute; top: -9px; right: 14px; z-index: 2;
+    padding: 2px 7px 2px 6px; border-radius: 999px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.44rem; font-weight: 800;
+    letter-spacing: 0.1em; color: #02120D; text-transform: uppercase;
+    background: linear-gradient(135deg, #C8FFEA 0%, #1CDEA8 55%, #0FA67D 100%);
+    box-shadow: 0 0 0 1.5px rgba(2,18,13,0.35), 0 0 10px rgba(28,222,168,0.55);
+    pointer-events: none; overflow: hidden;
+    animation: newBadgeFloat 2.8s ease-in-out infinite, newBadgeGlow 2.8s ease-in-out infinite;
+  }
+  .suite-tab-new::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 60%;
+    left: -80%; transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+    animation: newBadgeShine 2.8s ease-in-out infinite;
+  }
+  @keyframes newBadgeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes newBadgeGlow {
+    0%, 100% { box-shadow: 0 0 0 1.5px rgba(2,18,13,0.25), 0 0 8px rgba(28,222,168,0.45); }
+    50%      { box-shadow: 0 0 0 1.5px rgba(2,18,13,0.25), 0 0 16px rgba(28,222,168,0.9); }
+  }
+  @keyframes newBadgeShine { 0%, 55% { left: -80%; } 100% { left: 130%; } }
+  .suite-tab-thumb {
+    position: absolute; top: 3px; bottom: 3px; left: 0; width: 140px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--acc-2) 0%, var(--acc) 55%, var(--acc-dim) 100%);
+    box-shadow: 0 0 20px var(--acc-glow), inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(0,0,0,0.2);
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), width 0.5s cubic-bezier(0.22,1,0.36,1), background 0.5s ease;
+  }
+
+  .suite-live {
+    justify-self: end; display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.03);
+    font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-secondary); white-space: nowrap;
+    transition: border-color 0.3s, color 0.3s, background 0.3s;
+  }
+  .suite-live:hover { border-color: var(--acc); color: var(--acc); background: rgba(255,255,255,0.05); }
+  .suite-live .live-pulse-green { width: 7px; height: 7px; }
+
+  @media (max-width: 1180px) { .suite-brand-sub { display: none; } }
+  @media (max-width: 980px) {
+    .suite-tab { padding: 8px 14px; font-size: 0.6rem; letter-spacing: 0.1em; }
+  }
+  @media (max-width: 760px) {
+    .suite-bar-inner { grid-template-columns: 1fr; justify-items: center; }
+    .suite-brand, .suite-live { display: none; }
+    .suite-tabs { padding: 3px; }
+    .suite-tab { padding: 7px 13px; font-size: 0.56rem; letter-spacing: 0.08em; gap: 5px; }
+    .suite-tab-ver { font-size: 0.46rem; }
+    .suite-tab-new { top: -8px; right: 8px; font-size: 0.4rem; padding: 1px 5px; }
+  }
+  @media (max-width: 380px) {
+    .suite-tab { padding: 7px 10px; letter-spacing: 0.05em; }
+    .suite-tab-ver, .suite-tab-dot { display: none; }
+  }
+
+  /* Cross-promo link inside AMRAX hero */
+  .suite-cross-link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 6px;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(28,222,168,0.25);
+    background: rgba(28,222,168,0.05);
+    font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-secondary); transition: all 0.3s;
+  }
+  .suite-cross-link b { color: #8CF7D6; font-weight: 700; }
+  .suite-cross-new {
+    font-size: 0.48rem; font-weight: 700; letter-spacing: 0.1em; color: #02120D;
+    background: linear-gradient(135deg, #8CF7D6, #1CDEA8);
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .suite-cross-link:hover { border-color: rgba(28,222,168,0.6); color: #F3F7FF; box-shadow: 0 0 20px rgba(28,222,168,0.12); transform: translateY(-1px); }
+  .suite-cross-link svg { transition: transform 0.25s; }
+  .suite-cross-link:hover svg { transform: translateX(3px); }
+
+  /* ============================================================
+     TAB-SWITCH TRANSITION (full-screen creative wipe)
+  ============================================================ */
+  .site-wipe { position: fixed; inset: 0; z-index: 4000; pointer-events: none; visibility: hidden; overflow: hidden; }
+  .site-wipe.run { visibility: visible; }
+  .site-wipe[data-accent="amrax"]    { --w-acc: #D9AE63; --w-acc-2: #F2D9AC; --w-dim: #8A6A3A; }
+  .site-wipe[data-accent="breakout"] { --w-acc: #1CDEA8; --w-acc-2: #8CF7D6; --w-dim: #117068; }
+  .sw-panel { position: absolute; top: -10%; bottom: -10%; left: 0; width: 120%; transform: translateX(-120%) skewX(-9deg); will-change: transform; }
+  .sw-panel-a { background: #04060B; }
+  .sw-panel-b { background: linear-gradient(120deg, var(--w-dim) 0%, #04060B 68%); opacity: 0.9; }
+  .sw-content {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; opacity: 0;
+  }
+  .sw-kicker { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+  .sw-name {
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 9vw, 5.5rem);
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--w-acc-2); text-shadow: 0 0 40px var(--w-dim);
+  }
+  .sw-ver {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.3em;
+    color: var(--w-acc); border: 1px solid var(--w-dim); padding: 5px 14px; border-radius: 999px;
+  }
+  .site-wipe.run .sw-panel-a { animation: swSweepIn 0.45s cubic-bezier(0.65,0,0.35,1) forwards, swSweepOut 0.45s cubic-bezier(0.65,0,0.35,1) 0.65s forwards; }
+  .site-wipe.run .sw-panel-b { animation: swSweepIn 0.45s cubic-bezier(0.65,0,0.35,1) 0.06s forwards, swSweepOut 0.45s cubic-bezier(0.65,0,0.35,1) 0.58s forwards; }
+  .site-wipe.run .sw-content   { animation: swFade 0.3s ease 0.28s forwards, swFadeOut 0.25s ease 0.5s forwards; }
+  @keyframes swSweepIn  { from { transform: translateX(-120%) skewX(-9deg); } to { transform: translateX(0) skewX(-9deg); } }
+  @keyframes swSweepOut { from { transform: translateX(0) skewX(-9deg); } to { transform: translateX(120%) skewX(-9deg); } }
+  @keyframes swFade     { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes swFadeOut  { from { opacity: 1; } to { opacity: 0; } }
+
+  /* ============================================================
+     BREAKOUT EA SUB-SITE
+     Design language: the Breakout EA on-chart panel
+     (deep navy · mint/teal lines · mono data type)
+  ============================================================ */
+  #subsite-breakout {
+    --gold: #1CDEA8; --gold-light: #8CF7D6; --gold-dim: #117068;
+    --profit: #16F080;
+    --obsidian: #020B16; --obsidian-2: #04111E;
+    --surface: #071B2B; --surface-2: #092032; --surface-3: #0C2A3E;
+    --glass-bg: rgba(6,20,33,0.85);
+    --glass-border: rgba(28,222,168,0.28);
+    --border: rgba(28,222,168,0.16);
+    --border-strong: rgba(28,222,168,0.45);
+    --text-primary: #F3F7FF; --text-secondary: #B8CCE2; --text-muted: #7E96AD;
+    background:
+      radial-gradient(ellipse 80% 34% at 50% 0%, rgba(17,112,104,0.16), transparent 62%),
+      #020B16;
+    color: var(--text-primary);
+    position: relative;
+  }
+  #subsite-breakout .section-label { color: #1CDEA8; }
+  #subsite-breakout .section-label::before { content: "// "; color: #117068; }
+  #subsite-breakout .section-desc { color: var(--text-secondary); }
+  #subsite-breakout .text-gold-gradient {
+    background: linear-gradient(135deg, #8CF7D6 0%, #1CDEA8 50%, #117068 100%);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text;
+  }
+
+  /* --- Breakout nav --- */
+  #subsite-breakout nav {
+    background: linear-gradient(135deg, rgba(7,27,43,0.78) 0%, rgba(4,17,30,0.62) 100%);
+    border: 1px solid rgba(28,222,168,0.16);
+    box-shadow: inset 0 1px 0 rgba(140,247,214,0.06), 0 8px 32px rgba(0,0,0,0.35), 0 0 0 1px rgba(17,112,104,0.12);
+  }
+  #subsite-breakout nav.scrolled {
+    background: linear-gradient(135deg, rgba(7,27,43,0.92) 0%, rgba(4,17,30,0.88) 100%);
+    box-shadow: inset 0 1px 0 rgba(140,247,214,0.05), 0 12px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(28,222,168,0.14);
+  }
+  #subsite-breakout .nav-badge {
+    background: rgba(28,222,168,0.1); color: #8CF7D6; border: 1px solid rgba(28,222,168,0.25);
+  }
+  #subsite-breakout .v2-tag { color: #8CF7D6; background: rgba(28,222,168,0.14); box-shadow: inset 0 0 0 1px rgba(28,222,168,0.35); }
+  #subsite-breakout .nav-links a:hover { color: #1CDEA8; }
+  #subsite-breakout .mobile-menu a:hover, #subsite-breakout .mobile-menu a:active { color: #1CDEA8; }
+  .bk-nav-cta {
+    display: none; padding: 10px 18px; border-radius: 10px; align-items: center; gap: 8px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+    color: #02120D; background: linear-gradient(135deg, #8CF7D6 0%, #1CDEA8 60%, #0FA67D 100%);
+    box-shadow: 0 0 16px rgba(28,222,168,0.3); white-space: nowrap; transition: filter 0.25s, transform 0.2s;
+  }
+  .bk-nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  @media (min-width: 920px) { .bk-nav-cta { display: inline-flex; } }
+
+  /* --- Launch announcement (Breakout only) --- */
+  .bk-announce {
+    position: fixed; top: 56px; left: 0; right: 0; z-index: 49;
+    height: 40px; overflow: hidden;
+    display: flex; align-items: center;
+    background: linear-gradient(90deg, rgba(7,27,43,0.97), rgba(4,17,30,0.97) 35%, rgba(10,38,55,0.97) 50%, rgba(4,17,30,0.97) 65%, rgba(7,27,43,0.97));
+    border-bottom: 1px solid rgba(28,222,168,0.35);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35), 0 0 30px rgba(28,222,168,0.08);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .bk-announce::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, #1CDEA8, #16F080, #1CDEA8, transparent);
+    animation: bkAnnLine 5s ease-in-out infinite;
+  }
+  @keyframes bkAnnLine { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+  .bk-announce::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgba(140,247,214,0.09) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: bkAnnShine 7s linear infinite;
+  }
+  @keyframes bkAnnShine { 0% { background-position: 180% 0; } 100% { background-position: -80% 0; } }
+  .bk-ann-track {
+    display: flex; align-items: center; width: max-content; white-space: nowrap;
+    animation: bkAnnScroll 34s linear infinite; will-change: transform;
+  }
+  .bk-ann-group { display: inline-flex; align-items: center; gap: 12px; padding-right: 48px; }
+  .bk-ann-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px;
+    font-family: 'Inter', sans-serif; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em;
+    color: #02120D; background: linear-gradient(135deg, #C8FFEA, #1CDEA8 55%, #0FA67D);
+    box-shadow: 0 0 12px rgba(28,222,168,0.55);
+  }
+  .bk-ann-pill i { width: 5px; height: 5px; border-radius: 50%; background: #02120D; animation: pulse-dot 1.6s infinite; }
+  .bk-ann-text {
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: #F3F7FF;
+  }
+  .bk-ann-strong {
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.86rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: linear-gradient(90deg, #8CF7D6, #1CDEA8 55%, #8CF7D6);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 18px rgba(28,222,168,0.25);
+  }
+  .bk-ann-star { color: #1CDEA8; font-size: 0.8rem; animation: bkStarSpin 6s linear infinite; }
+  @keyframes bkStarSpin {
+    0%, 100% { opacity: 0.5; transform: rotate(0deg) scale(0.9); }
+    50% { opacity: 1; transform: rotate(180deg) scale(1.1); }
+  }
+  @keyframes bkAnnScroll { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
+
+  /* while the announcement is visible, the Breakout nav sits below it */
+  body[data-active="breakout"] nav { top: 104px; }
+  body[data-active="breakout"] .mobile-menu { top: 172px; }
+  body[data-active="breakout"] #subsite-breakout .bk-hero { padding-top: 176px; }
+  @media (max-width: 640px) {
+    .bk-announce { height: 36px; }
+    .bk-ann-text, .bk-ann-strong { font-size: 0.72rem; }
+    .bk-ann-pill { font-size: 0.5rem; padding: 2px 8px; }
+    .bk-ann-group { gap: 8px; padding-right: 32px; }
+    body[data-active="breakout"] nav { top: 98px; }
+    body[data-active="breakout"] .mobile-menu { top: 166px; }
+    body[data-active="breakout"] #subsite-breakout .bk-hero { padding-top: 170px; }
+  }
+
+  /* --- Breakout buttons --- */
+  .bk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 28px; border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.76rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #02120D;
+    background: linear-gradient(135deg, #8CF7D6 0%, #1CDEA8 55%, #0FA67D 100%);
+    box-shadow: 0 8px 26px rgba(28,222,168,0.28), inset 0 1px 0 rgba(255,255,255,0.35);
+    transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+  }
+  .bk-btn:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 12px 34px rgba(28,222,168,0.4); }
+  .bk-btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 28px; border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.76rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #8CF7D6;
+    border: 1px solid rgba(28,222,168,0.35); background: rgba(7,27,43,0.6);
+    transition: all 0.25s;
+  }
+  .bk-btn-outline:hover { border-color: #1CDEA8; background: rgba(28,222,168,0.08); box-shadow: 0 0 22px rgba(28,222,168,0.15); }
+
+  /* --- Breakout hero --- */
+  .bk-hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 132px 24px 90px; overflow: hidden; }
+  .bk-hero-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+    background-image: linear-gradient(rgba(24,52,70,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(24,52,70,0.55) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, black 12%, transparent 76%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 42%, black 12%, transparent 76%);
+  }
+  .bk-hero-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 45% at 74% 42%, rgba(28,222,168,0.13) 0%, transparent 65%),
+      radial-gradient(ellipse 42% 40% at 12% 82%, rgba(17,112,104,0.14), transparent 70%);
+  }
+  .bk-hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; max-width: 1200px; width: 100%; }
+  .bk-hero-badge {
+    display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border-radius: 999px;
+    background: rgba(28,222,168,0.05); border: 1px solid rgba(28,222,168,0.25);
+    font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-secondary); margin-bottom: 26px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    white-space: nowrap;
+  }
+  .bk-hero-badge b { color: #8CF7D6; font-weight: 700; }
+  .bk-badge-sep { display: inline-block; width: 1px; height: 10px; background: rgba(28,222,168,0.4); margin: 0 6px; vertical-align: middle; }
+  .bk-hero-title {
+    font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 7.6vw, 6rem); font-weight: 700;
+    line-height: 0.95; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 8px;
+    background: linear-gradient(110deg, #117068 0%, #1CDEA8 35%, #EFFFFA 50%, #1CDEA8 65%, #117068 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 24px rgba(28,222,168,0.25));
+    animation: bkTitleShine 8s linear infinite;
+  }
+  .bk-hero-sup {
+    font-size: 0.18em; vertical-align: super; letter-spacing: 0.2em; margin-left: 0.14em;
+    -webkit-text-fill-color: #8CF7D6;
+  }
+  @keyframes bkTitleShine { 0% { background-position: 180% center; } 100% { background-position: -80% center; } }
+  .bk-hero-version {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: #8CF7D6; margin: 14px 0 24px;
+  }
+  .bk-ver-chip { padding: 3px 8px; border: 1px solid rgba(28,222,168,0.4); border-radius: 5px; background: rgba(28,222,168,0.08); color: #1CDEA8; font-size: 0.62rem; letter-spacing: 0.14em; }
+  .bk-hero-tagline { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.75; color: var(--text-secondary); max-width: 560px; margin-bottom: 14px; }
+  .bk-hl {
+    color: #8CF7D6; font-weight: 700; padding: 0 5px; border-radius: 4px;
+    background: linear-gradient(90deg, rgba(28,222,168,0.04), rgba(28,222,168,0.14), rgba(28,222,168,0.04));
+  }
+  .bk-hero-desc { font-family: 'DM Mono', monospace; font-size: 0.74rem; letter-spacing: 0.04em; color: var(--text-muted); max-width: 520px; line-height: 1.9; margin-bottom: 30px; }
+  .bk-hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* --- Hero panel mock (recreates the EA on-chart panel) --- */
+  .bk-panel-stage { position: relative; width: 100%; max-width: 432px; margin: 0 auto; }
+  .bk-panel-glow { position: absolute; inset: -40px; background: radial-gradient(ellipse at 50% 45%, rgba(28,222,168,0.2) 0%, rgba(17,112,104,0.08) 45%, transparent 70%); filter: blur(6px); pointer-events: none; }
+  .bk-panel {
+    position: relative; border-radius: 16px; padding: 16px 16px 12px;
+    background: linear-gradient(165deg, #06182A 0%, #04111E 65%, #030D18 100%);
+    border: 1px solid #1CDEA8;
+    box-shadow: 0 0 0 1px rgba(28,222,168,0.12), 0 30px 70px rgba(0,0,0,0.6), 0 0 50px rgba(28,222,168,0.12), inset 0 1px 0 rgba(140,247,214,0.12);
+    animation: bkPanelFloat 7s ease-in-out infinite;
+    font-family: 'DM Mono', monospace;
+    overflow: hidden;
+  }
+  @keyframes bkPanelFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .bk-panel-scan { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 16px; }
+  .bk-panel-scan::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 30%; top: -30%;
+    background: linear-gradient(180deg, transparent, rgba(28,222,168,0.055), transparent);
+    animation: bkScan 6s linear infinite;
+  }
+  @keyframes bkScan { 0% { top: -30%; } 100% { top: 100%; } }
+  .bk-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(24,52,70,0.9); margin-bottom: 12px; }
+  .bk-panel-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .bk-panel-logo { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #16F080; background: rgba(22,240,128,0.08); border: 1px solid rgba(22,240,128,0.25); flex-shrink: 0; }
+  .bk-panel-name { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; color: #F3F7FF; }
+  .bk-panel-by { display: block; font-size: 0.48rem; letter-spacing: 0.16em; text-transform: uppercase; color: #70CEBC; margin-top: 2px; }
+  .bk-panel-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
+    font-size: 0.48rem; font-weight: 700; letter-spacing: 0.12em;
+    color: #16F080; background: rgba(6,42,32,0.85); border: 1px solid rgba(22,240,128,0.35); white-space: nowrap;
+  }
+  .bk-dot { width: 5px; height: 5px; border-radius: 50%; background: #16F080; box-shadow: 0 0 7px #16F080; animation: blink 1.6s infinite; }
+  .bk-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .bk-tile { background: #071B2B; border: 1px solid #117068; border-radius: 10px; padding: 10px 10px 9px; min-width: 0; }
+  .bk-tile-label { display: flex; align-items: center; gap: 5px; font-size: 0.46rem; letter-spacing: 0.12em; color: #BACCE2; text-transform: uppercase; margin-bottom: 6px; }
+  .bk-tile-label svg { color: #16F080; flex-shrink: 0; }
+  .bk-tile-value { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 700; color: #F3F7FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bk-tile-value.up { color: #16F080; }
+  .bk-pcard { background: #071B2B; border: 1px solid #117068; border-radius: 10px; padding: 10px 12px 8px; margin-bottom: 8px; }
+  .bk-pcard-head {
+    display: flex; align-items: center; gap: 6px; padding-bottom: 7px; margin-bottom: 5px;
+    border-bottom: 1px solid rgba(24,52,70,0.9);
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #F3F7FF;
+  }
+  .bk-pcard-head svg { color: #16F080; }
+  .bk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3.5px 0; font-size: 0.58rem; color: #D6E0EE; }
+  .bk-row b, .bk-row .bk-val { font-weight: 700; color: #F3F7FF; }
+  .bk-row .up { color: #16F080; font-weight: 700; }
+  .bk-row .down { color: #FF4D62; font-weight: 700; }
+  .bk-trades { display: inline-flex; align-items: center; gap: 6px; }
+  .bk-trades i { width: 1px; height: 9px; background: #48687C; }
+  .bk-meter-row { display: grid; grid-template-columns: 58px 1fr 58px; align-items: center; gap: 8px; padding: 3.5px 0; font-size: 0.52rem; color: #D6E0EE; }
+  .bk-meter { height: 7px; border-radius: 4px; background: #092032; border: 1px solid #48687C; overflow: hidden; }
+  .bk-meter > i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #16F080, #8CF7D6); width: var(--w, 50%); }
+  .bk-meter > i.warn { background: linear-gradient(90deg, #F2C875, #FF9A6B); }
+  .bk-meter-val { text-align: right; font-size: 0.48rem; color: #B8CCE2; white-space: nowrap; }
+  .bk-panel-foot { display: flex; align-items: center; gap: 6px; padding-top: 6px; font-size: 0.46rem; letter-spacing: 0.14em; text-transform: uppercase; color: #70CEBC; }
+  .bk-panel-foot span:last-child { margin-left: auto; color: #16F080; }
+
+  /* --- Breakout features --- */
+  .bk-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+  .bk-feature {
+    position: relative; overflow: hidden; padding: 22px; border-radius: 14px;
+    background: linear-gradient(170deg, rgba(7,27,43,0.92) 0%, rgba(3,13,24,0.95) 100%);
+    border: 1px solid rgba(17,112,104,0.5);
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s, box-shadow 0.35s;
+  }
+  .bk-feature::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 100% 0%, rgba(28,222,168,0.08), transparent 60%); opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+  .bk-feature:hover { transform: translateY(-5px); border-color: rgba(28,222,168,0.75); box-shadow: 0 18px 40px rgba(0,0,0,0.45), 0 0 30px rgba(28,222,168,0.1); }
+  .bk-feature:hover::before { opacity: 1; }
+  .bk-feature-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .bk-feature-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #16F080; background: rgba(22,240,128,0.07); border: 1px solid rgba(22,240,128,0.22); flex-shrink: 0; }
+  .bk-feature-tag { font-family: 'DM Mono', monospace; font-size: 0.48rem; letter-spacing: 0.18em; color: #117068; text-transform: uppercase; }
+  .bk-feature-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 600; color: #F3F7FF; margin-bottom: 8px; line-height: 1.3; }
+  .bk-feature-desc { font-size: 0.8rem; line-height: 1.7; color: #B8CCE2; }
+  .bk-feature-line { height: 1px; margin-top: 16px; background: linear-gradient(90deg, rgba(28,222,168,0.35), transparent); }
+
+  /* --- Breakout trial card --- */
+  .bk-trial-card {
+    position: relative; overflow: hidden; max-width: 900px; margin: 0 auto; padding: 64px 48px;
+    border-radius: 22px; text-align: center;
+    background:
+      radial-gradient(ellipse 70% 90% at 50% -20%, rgba(28,222,168,0.14), transparent 60%),
+      linear-gradient(180deg, rgba(7,27,43,0.95), rgba(2,11,22,0.98));
+    border: 1px solid rgba(28,222,168,0.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(140,247,214,0.08);
+  }
+  .bk-trial-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+    background-image: linear-gradient(rgba(24,52,70,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(24,52,70,0.35) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  }
+  .bk-trial-tag {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px; margin-bottom: 20px;
+    border: 1px solid rgba(28,222,168,0.4); background: rgba(28,222,168,0.08); color: #1CDEA8;
+    font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .bk-trial-heading { position: relative; z-index: 1; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: 0.02em; margin-bottom: 16px; }
+  .bk-trial-heading span { background: linear-gradient(90deg, #117068, #8CF7D6 50%, #117068); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .bk-trial-sub { position: relative; z-index: 1; max-width: 640px; margin: 0 auto 14px; color: #B8CCE2; font-size: 0.92rem; line-height: 1.75; }
+  .bk-trial-note { position: relative; z-index: 1; font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.05em; color: #7E96AD; margin-bottom: 28px; }
+  .bk-trial-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+  /* --- Breakout live accounts --- */
+  .bk-live-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .bk-monitor {
+    position: relative; padding: 26px; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(170deg, rgba(7,27,43,0.95), rgba(3,13,24,0.97));
+    border: 1px solid rgba(17,112,104,0.6);
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  }
+  .bk-monitor::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #1CDEA8, transparent); opacity: 0.6; }
+  .bk-monitor:hover { transform: translateY(-5px); border-color: rgba(28,222,168,0.8); box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 36px rgba(28,222,168,0.1); }
+  .bk-monitor-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .bk-monitor-feed { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: #fff; }
+  .bk-tag { font-family: 'DM Mono', monospace; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 7px; color: #8CF7D6; background: rgba(28,222,168,0.08); border: 1px solid rgba(28,222,168,0.3); white-space: nowrap; }
+  .bk-monitor-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; color: #8CF7D6; margin-bottom: 12px; }
+  .bk-monitor-status {
+    display: inline-block; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    font-family: 'DM Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+    color: #16F080; background: rgba(22,240,128,0.08); border: 1px solid rgba(22,240,128,0.28);
+  }
+  .bk-terminal { background: rgba(2,11,22,0.7); border: 1px solid rgba(28,222,168,0.16); border-radius: 12px; padding: 14px 16px; font-family: 'DM Mono', monospace; margin-bottom: 16px; }
+  .bk-terminal-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px dashed rgba(24,52,70,0.8); font-size: 0.8rem; flex-wrap: wrap; }
+  .bk-terminal-row:last-child { border-bottom: none; }
+  .bk-terminal-label { color: #7E96AD; }
+  .bk-terminal-val { color: #F3F7FF; font-weight: 600; text-align: right; word-break: break-word; }
+  .bk-terminal-val em { font-style: normal; color: #7E96AD; font-weight: 400; }
+  .bk-copy-btn {
+    width: 100%; padding: 12px; border-radius: 10px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #02120D; background: linear-gradient(135deg, #8CF7D6, #1CDEA8 60%, #0FA67D);
+    box-shadow: 0 6px 18px rgba(28,222,168,0.2); transition: 0.25s;
+  }
+  .bk-copy-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .bk-monitor-note { margin-top: 10px; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.58rem; color: #7E96AD; letter-spacing: 0.04em; }
+
+  /* --- Breakout pricing --- */
+  .bk-price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; max-width: 1200px; margin: 0 auto; }
+  .bk-price {
+    position: relative; display: flex; flex-direction: column; padding: 30px 26px; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(170deg, rgba(7,27,43,0.9), rgba(3,13,24,0.96));
+    border: 1px solid rgba(17,112,104,0.55);
+    transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+  }
+  .bk-price:hover { transform: translateY(-6px); border-color: rgba(28,222,168,0.7); box-shadow: 0 22px 50px rgba(0,0,0,0.45), 0 0 34px rgba(28,222,168,0.08); }
+  .bk-price.featured { border-color: rgba(28,222,168,0.8); box-shadow: 0 0 50px rgba(28,222,168,0.12), 0 24px 50px rgba(0,0,0,0.5); background: linear-gradient(170deg, rgba(10,38,55,0.95), rgba(3,13,24,0.98)); }
+  .bk-price.featured::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #1CDEA8, transparent); }
+  .bk-price-badge {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    padding: 4px 14px; border-radius: 0 0 8px 8px; white-space: nowrap;
+    background: linear-gradient(135deg, #8CF7D6, #1CDEA8); color: #02120D;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .bk-price-tier { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: #1CDEA8; margin-bottom: 12px; }
+  .bk-price-value { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-family: 'Space Grotesk', sans-serif; font-size: 2.6rem; font-weight: 700; line-height: 1; color: #F3F7FF; margin-bottom: 6px; }
+  .bk-price-value small { font-size: 0.72rem; color: #7E96AD; font-weight: 400; letter-spacing: 0.1em; }
+  .bk-price-old { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; color: #7E96AD; text-decoration: line-through; text-decoration-color: rgba(28,222,168,0.6); margin-bottom: 12px; }
+  .bk-price-desc { font-size: 0.8rem; color: #B8CCE2; line-height: 1.65; margin-bottom: 18px; }
+  .bk-price-accounts {
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; margin-bottom: 18px;
+    border: 1px solid rgba(28,222,168,0.2); background: rgba(28,222,168,0.05); color: #8CF7D6;
+    font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .bk-price-list { list-style: none; margin-bottom: 24px; flex: 1; }
+  .bk-price-list li { display: flex; gap: 9px; font-size: 0.8rem; color: #B8CCE2; padding: 5px 0; line-height: 1.5; }
+  .bk-price-list li svg { flex-shrink: 0; margin-top: 2px; color: #16F080; }
+  .bk-price-cta { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: 0.25s; }
+  .bk-price-cta.solid { background: linear-gradient(135deg, #8CF7D6, #1CDEA8 60%, #0FA67D); color: #02120D; box-shadow: 0 6px 20px rgba(28,222,168,0.22); }
+  .bk-price-cta.solid:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .bk-price-cta.ghost { border: 1px solid rgba(28,222,168,0.35); color: #8CF7D6; background: rgba(7,27,43,0.6); }
+  .bk-price-cta.ghost:hover { border-color: #1CDEA8; background: rgba(28,222,168,0.08); }
+
+  /* --- Breakout reviews --- */
+  #subsite-breakout .wa-badge { color: #25D366; }
+  .bk-reviews-grid { display: grid; grid-template-columns: 1fr; gap: 22px; max-width: 1280px; margin: 0 auto; }
+  @media (min-width: 768px) { .bk-reviews-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); } }
+  .bk-review {
+    padding: 20px; border-radius: 14px;
+    background: linear-gradient(170deg, rgba(7,27,43,0.85), rgba(3,13,24,0.92));
+    border: 1px solid rgba(17,112,104,0.5);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .bk-review:hover { border-color: rgba(28,222,168,0.65); transform: translateY(-3px); }
+  .bk-review .wa-shot { border-color: rgba(28,222,168,0.25); }
+  .bk-review .wa-badge-row { margin-bottom: 12px; }
+
+  /* --- Breakout accordion --- */
+  .bk-acc {
+    margin-bottom: 14px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(170deg, rgba(7,27,43,0.9), rgba(3,13,24,0.96));
+    border: 1px solid rgba(17,112,104,0.55);
+    transition: border-color 0.3s;
+  }
+  .bk-acc.open { border-color: rgba(28,222,168,0.5); }
+  .bk-acc-btn { width: 100%; display: flex; align-items: center; gap: 16px; padding: 20px 22px; text-align: left; cursor: pointer; }
+  .bk-acc-ico { flex-shrink: 0; width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #1CDEA8; background: rgba(28,222,168,0.06); border: 1px solid rgba(28,222,168,0.2); }
+  .bk-acc-num { font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.2em; text-transform: uppercase; color: #117068; margin-bottom: 3px; }
+  .bk-acc-title { font-size: 0.92rem; font-weight: 500; color: #F3F7FF; }
+  .bk-acc-chev { margin-left: auto; color: #1CDEA8; transition: transform 0.35s; flex-shrink: 0; }
+  .bk-acc.open .bk-acc-chev { transform: rotate(180deg); }
+  .bk-acc-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1); }
+  .bk-acc.open .bk-acc-body { max-height: 900px; }
+  .bk-acc-inner { padding: 0 22px 22px; color: #B8CCE2; font-size: 0.85rem; line-height: 1.8; }
+  .bk-acc-div { height: 1px; background: rgba(28,222,168,0.1); margin-bottom: 20px; }
+  .bk-steps { background: rgba(2,11,22,0.6); border: 1px solid rgba(28,222,168,0.14); border-radius: 10px; padding: 16px; margin: 14px 0; }
+  .bk-step { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 0.8rem; }
+  .bk-step-num { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; color: #02120D; background: #1CDEA8; }
+  .bk-tip { padding: 11px 14px; border-radius: 8px; font-size: 0.76rem; color: #8CF7D6; background: rgba(28,222,168,0.06); border: 1px solid rgba(28,222,168,0.18); }
+
+  /* --- Breakout CTA --- */
+  .bk-cta { position: relative; text-align: center; padding: 104px 24px; overflow: hidden; }
+  .bk-cta-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(28,222,168,0.08) 0%, transparent 70%); }
+  .bk-cta-title { position: relative; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; line-height: 1.08; max-width: 760px; margin: 0 auto 20px; }
+  .bk-cta-title span { background: linear-gradient(135deg, #8CF7D6, #1CDEA8 55%, #117068); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .bk-cta-desc { position: relative; max-width: 560px; margin: 0 auto 40px; color: #B8CCE2; line-height: 1.8; font-size: 0.94rem; }
+  .bk-cta-actions { position: relative; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* --- Breakout footer --- */
+  .bk-footer { position: relative; overflow: hidden; border-top: 1px solid rgba(28,222,168,0.18); background: linear-gradient(180deg, rgba(4,17,30,0.6), #020B16); padding: 56px 24px 36px; }
+  .bk-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #1CDEA8, #16F080, #1CDEA8, transparent); opacity: 0.6; }
+  .bk-footer-wm {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%);
+    font-family: 'DM Mono', monospace; font-size: clamp(4rem, 14vw, 10rem); font-weight: 800; letter-spacing: 0.12em;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(28,222,168,0.07);
+    pointer-events: none; user-select: none; white-space: nowrap;
+  }
+  .bk-footer-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; }
+  .bk-footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 40px; }
+  .bk-footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .bk-footer-brand-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.1em; color: #F3F7FF; }
+  .bk-footer-desc { font-size: 0.78rem; color: #B8CCE2; line-height: 1.8; max-width: 320px; opacity: 0.8; }
+  .bk-footer-head { font-family: 'DM Mono', monospace; font-size: 0.56rem; letter-spacing: 0.24em; text-transform: uppercase; color: #7E96AD; margin-bottom: 12px; }
+  .bk-footer-links { display: flex; flex-direction: column; gap: 9px; align-items: flex-end; text-align: right; }
+  .bk-footer-links a { font-size: 0.8rem; color: #B8CCE2; transition: color 0.25s, padding 0.25s; }
+  .bk-footer-links a:hover { color: #1CDEA8; padding-right: 4px; }
+  .bk-footer-bottom { border-top: 1px solid rgba(24,52,70,0.8); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+  .bk-footer-disc { font-size: 0.65rem; color: #7E96AD; line-height: 1.7; max-width: 600px; opacity: 0.65; }
+  .bk-footer-copy { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: #7E96AD; letter-spacing: 0.1em; opacity: 0.45; }
+
+  /* Mobile menu CTA must stay dark-on-mint (the generic .mobile-menu a rule was washing it out) */
+  #subsite-breakout .mobile-menu a.bk-btn {
+    color: #02120D; border-bottom: none; margin-top: 18px; padding: 14px;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    display: inline-flex; justify-content: center;
+  }
+  #subsite-breakout .mobile-menu a.bk-btn:hover { color: #02120D; }
+
+  /* --- Demo video (gif-style loop) --- */
+  .bk-demo-section { position: relative; padding: 30px 24px 96px; overflow: hidden; }
+  .bk-demo-inner { max-width: 980px; margin: 0 auto; }
+  .bk-demo-head { text-align: center; margin-bottom: 40px; }
+  .bk-demo-frame {
+    position: relative; border-radius: 20px; padding: 10px;
+    background: linear-gradient(160deg, rgba(7,27,43,0.95), rgba(2,11,22,0.98));
+    border: 1px solid rgba(28,222,168,0.4);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 50px rgba(28,222,168,0.1), inset 0 1px 0 rgba(140,247,214,0.1);
+  }
+  .bk-demo-glow {
+    position: absolute; inset: -60px; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, rgba(28,222,168,0.16), transparent 65%);
+    filter: blur(10px);
+  }
+  .bk-demo-video {
+    display: block; width: 100%; height: auto; border-radius: 12px;
+    background: #030D18; pointer-events: none;
+    border: 1px solid rgba(28,222,168,0.16);
+  }
+  .bk-demo-chip {
+    position: absolute; top: 22px; left: 22px; z-index: 2;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px;
+    background: rgba(2,11,22,0.78); border: 1px solid rgba(28,222,168,0.4);
+    font-family: 'Inter', sans-serif; font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: #8CF7D6;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .bk-demo-chip i { width: 6px; height: 6px; border-radius: 50%; background: #16F080; box-shadow: 0 0 8px #16F080; animation: pulse-dot 2s ease-in-out infinite; }
+  .bk-demo-fs {
+    position: absolute; top: 22px; right: 22px; z-index: 3;
+    width: 32px; height: 32px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(2,11,22,0.78); border: 1px solid rgba(28,222,168,0.4);
+    color: #8CF7D6; cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .bk-demo-fs:hover { background: rgba(28,222,168,0.2); color: #C8FFEA; border-color: #1CDEA8; }
+  .bk-demo-frame:fullscreen, .bk-demo-frame:-webkit-full-screen {
+    display: flex; align-items: center; justify-content: center;
+    background: #020B16; border-radius: 0; padding: 18px; border: none; box-shadow: none;
+  }
+  .bk-demo-frame:fullscreen .bk-demo-video, .bk-demo-frame:-webkit-full-screen .bk-demo-video {
+    width: auto; max-width: 100%; max-height: 100%; border-radius: 8px;
+  }
+  .bk-demo-frame:fullscreen .bk-demo-chip, .bk-demo-frame:-webkit-full-screen .bk-demo-chip,
+  .bk-demo-frame:fullscreen .bk-demo-glow, .bk-demo-frame:-webkit-full-screen .bk-demo-glow { display: none; }
+  .bk-demo-frame:fullscreen .bk-demo-fs, .bk-demo-frame:-webkit-full-screen .bk-demo-fs { top: 18px; right: 18px; }
+  @media (max-width: 600px) {
+    .bk-demo-section { padding: 10px 16px 70px; }
+    .bk-demo-head { margin-bottom: 26px; }
+    .bk-demo-frame { padding: 6px; border-radius: 16px; }
+    .bk-demo-video { border-radius: 10px; }
+    .bk-demo-chip { top: 14px; left: 14px; font-size: 0.5rem; padding: 4px 9px; }
+    .bk-demo-fs { top: 14px; right: 14px; width: 28px; height: 28px; }
+  }
+
+  /* --- Breakout responsive --- */
+  @media (max-width: 980px) {
+    .bk-hero { padding: 128px 20px 90px; min-height: auto; }
+    .bk-hero-inner { grid-template-columns: 1fr; gap: 64px; }
+    .bk-hero-left { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .bk-hero-tagline, .bk-hero-desc { text-align: center; }
+    .bk-hero-ctas { justify-content: center; }
+    .bk-footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .bk-footer-links { align-items: flex-start; text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .bk-trial-card { padding: 44px 20px; border-radius: 18px; }
+    .bk-hero-badge { font-size: 0.54rem; padding: 8px 14px; white-space: normal; justify-content: center; }
+    .bk-hero-title { letter-spacing: 0.02em; }
+    .bk-hero-version { font-size: 0.6rem; letter-spacing: 0.2em; justify-content: center; }
+    .bk-hero-ctas { width: 100%; flex-direction: column; }
+    .bk-hero-ctas .bk-btn, .bk-hero-ctas .bk-btn-outline { width: 100%; }
+    .bk-panel { padding: 12px 12px 10px; }
+    .bk-tile-value { font-size: 0.8rem; }
+    .bk-meter-row { grid-template-columns: 50px 1fr 54px; font-size: 0.48rem; }
+    .bk-panel-name { font-size: 0.74rem; }
+    .bk-panel-pill { font-size: 0.42rem; padding: 3px 7px; }
+    .bk-acc-btn { padding: 16px; gap: 12px; }
+    .bk-acc-inner { padding: 0 16px 18px; }
+    .bk-monitor { padding: 20px; }
+    .bk-price { padding: 26px 20px; }
+    .bk-footer-links { align-items: center; text-align: center; }
+    .bk-footer-desc { max-width: none; }
+  }
+
+  /* Meters animate when the Breakout tab becomes active */
+  #subsite-breakout.is-active .bk-meter > i { animation: bkGrow 1.4s cubic-bezier(0.22,1,0.36,1) both 0.3s; }
+  @keyframes bkGrow { from { width: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-wipe { display: none !important; }
+    .subsite.is-active { animation: none !important; }
+    .bk-panel, .bk-hero-title { animation: none !important; }
+    .bk-panel-scan::after { animation: none !important; }
+    .bk-meter > i { animation: none !important; }
+  }
+
+  /* ============================================================
+     LIVE MT5 SYNC + RISK TAGS
+  ============================================================ */
+  .bk-tags { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .bk-risk-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.56rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+  }
+  .bk-risk-tag.low  { color: #16F080; background: rgba(22,240,128,0.08); border: 1px solid rgba(22,240,128,0.3); }
+  .bk-risk-tag.high { color: #FF7A6B; background: rgba(255,77,98,0.08); border: 1px solid rgba(255,77,98,0.35); }
+
+  .live-sync {
+    margin: 14px 0 16px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.08);
+    font-family: 'DM Mono', monospace;
+    transition: border-color 0.3s, opacity 0.3s;
+  }
+  .live-sync-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 0.52rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); }
+  .live-sync-head > span { display: inline-flex; align-items: center; }
+  .live-sync-head em { font-style: normal; font-size: 0.46rem; letter-spacing: 0.08em; color: var(--text-muted); white-space: nowrap; }
+  .live-sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; background: var(--profit); box-shadow: 0 0 8px var(--profit); animation: pulse-dot 2s ease-in-out infinite; }
+  .live-sync-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .ls-cell { min-width: 0; padding: 7px 8px; border-radius: 8px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.05); }
+  .ls-cell span { display: block; font-size: 0.44rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+  .ls-cell b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ls-cell b.up { color: var(--profit); }
+  .ls-cell b.down { color: #FF8A7A; }
+  .live-sync.offline { opacity: 0.6; }
+  .live-sync.offline .live-sync-dot { background: #8E8E96; box-shadow: none; animation: none; }
+  .live-sync.online { opacity: 1; }
+  #subsite-amrax .live-sync.online { border-color: rgba(217,174,99,0.35); }
+  #subsite-amrax .live-sync { border-color: rgba(217,174,99,0.14); }
+  #subsite-breakout .live-sync { background: rgba(2,11,22,0.55); border-color: rgba(28,222,168,0.16); }
+  #subsite-breakout .live-sync.online { border-color: rgba(28,222,168,0.45); }
+  #subsite-breakout .ls-cell { background: rgba(28,222,168,0.03); border-color: rgba(28,222,168,0.1); }
+  .live-sync.snapshot { border-style: dashed; }
+  .live-sync.snapshot .live-sync-dot { background: #F2C875; box-shadow: 0 0 8px rgba(242,200,117,0.6); animation: none; }
+  .live-sync.snapshot .live-sync-head em { color: #F2C875; }
+
+  /* --- Panel: view set file button, title tags, set file modal --- */
+  .bk-viewset {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; margin-top: 8px; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid rgba(28,222,168,0.3); background: rgba(28,222,168,0.05);
+    font-family: 'Inter', sans-serif; font-size: 0.58rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #8CF7D6;
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .bk-viewset:hover { background: rgba(28,222,168,0.14); border-color: #1CDEA8; color: #C8FFEA; }
+  .bk-monitor-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .bk-monitor-title .bk-risk-tag { font-size: 0.6rem; padding: 4px 9px; }
+
+  .bk-modal {
+    position: fixed; inset: 0; z-index: 4000; display: none;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(2, 7, 12, 0.88);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .bk-modal.open { display: flex; }
+  .bk-modal-card {
+    width: 100%; max-width: 620px; max-height: 88vh; display: flex; flex-direction: column;
+    background: linear-gradient(170deg, #071B2B, #030D18);
+    border: 1px solid rgba(28,222,168,0.4); border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 40px rgba(28,222,168,0.08);
+    overflow: hidden;
+  }
+  .bk-modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 15px 18px; border-bottom: 1px solid rgba(28,222,168,0.16); background: rgba(2,11,22,0.5);
+  }
+  .bk-modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.92rem; font-weight: 700; color: #8CF7D6; letter-spacing: 0.02em; }
+  .bk-modal-close {
+    width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(28,222,168,0.2); color: #B8CCE2; font-size: 0.9rem;
+  }
+  .bk-modal-close:hover { background: rgba(28,222,168,0.15); color: #1CDEA8; }
+  .bk-set-pre {
+    margin: 0; padding: 16px 18px; overflow: auto; flex: 1;
+    font-family: 'DM Mono', monospace; font-size: 0.68rem; line-height: 1.65; color: #B8CCE2;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .bk-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid rgba(28,222,168,0.16); background: rgba(2,11,22,0.5); }
+
+  /* ============================================================
+     LEGIBILITY PASS
+     Small labels use Inter at readable sizes/weights instead of
+     thin tiny mono, so every number stays clear at a glance.
+  ============================================================ */
+  .bk-hero-badge { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; }
+  .bk-hero-version { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; color: #A9F5DF; }
+  .bk-ver-chip { font-family: 'Inter', sans-serif; font-size: 0.66rem; font-weight: 700; }
+  .bk-hero-desc { font-family: 'Inter', sans-serif; font-size: 0.86rem; font-weight: 400; letter-spacing: 0.01em; line-height: 1.85; color: #A8BED4; }
+
+  .bk-panel { font-family: 'Inter', sans-serif; }
+  .bk-panel-name { font-size: 0.86rem; }
+  .bk-panel-by { font-family: 'Inter', sans-serif; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.12em; }
+  .bk-panel-pill { font-family: 'Inter', sans-serif; font-size: 0.54rem; font-weight: 700; }
+  .bk-tile-label { font-family: 'Inter', sans-serif; font-size: 0.54rem; font-weight: 700; letter-spacing: 0.06em; }
+  .bk-tile-value { font-size: 1rem; }
+  .bk-pcard-head { font-family: 'Inter', sans-serif; font-size: 0.62rem; letter-spacing: 0.1em; }
+  .bk-row { font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 500; }
+  .bk-meter-row { font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 500; grid-template-columns: 64px 1fr 64px; }
+  .bk-meter-val { font-family: 'Inter', sans-serif; font-size: 0.56rem; font-weight: 600; color: #CBD9E8; }
+  .bk-panel-foot { font-family: 'Inter', sans-serif; font-size: 0.52rem; font-weight: 600; letter-spacing: 0.08em; }
+
+  .bk-feature-tag { font-family: 'Inter', sans-serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.12em; }
+  .bk-feature-title { font-size: 1.05rem; }
+  .bk-feature-desc { font-size: 0.84rem; line-height: 1.75; }
+
+  .bk-trial-tag { font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 700; }
+  .bk-trial-sub { font-size: 0.94rem; }
+  .bk-trial-note { font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.02em; color: #9FB3C8; }
+
+  .bk-tag { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 700; }
+  .bk-risk-tag { font-family: 'Inter', sans-serif; font-size: 0.62rem; }
+  .bk-monitor-feed { font-size: 0.8rem; }
+  .bk-monitor-title { font-size: 1.4rem; }
+  .bk-monitor-status { font-family: 'Inter', sans-serif; font-size: 0.64rem; font-weight: 700; }
+  .bk-terminal { font-family: 'Inter', sans-serif; }
+  .bk-terminal-row { font-size: 0.86rem; }
+  .bk-terminal-label { font-weight: 500; color: #93A7BC; }
+  .bk-terminal-val { font-weight: 700; }
+  .bk-copy-btn { font-size: 0.76rem; }
+  .bk-monitor-note { font-family: 'Inter', sans-serif; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.02em; color: #8CA0B5; }
+
+  .live-sync-head { font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; }
+  .live-sync-head em { font-family: 'Inter', sans-serif; font-size: 0.54rem; font-weight: 500; }
+  .ls-cell span { font-family: 'Inter', sans-serif; font-size: 0.52rem; font-weight: 600; letter-spacing: 0.06em; }
+  .ls-cell b { font-size: 0.86rem; }
+
+  .bk-price-tier { font-family: 'Inter', sans-serif; font-size: 0.64rem; font-weight: 700; }
+  .bk-price-desc { font-size: 0.84rem; }
+  .bk-price-accounts { font-family: 'Inter', sans-serif; font-size: 0.66rem; font-weight: 600; }
+  .bk-price-list li { font-size: 0.84rem; }
+  .bk-price-cta { font-size: 0.74rem; }
+
+  .bk-acc-num { font-family: 'Inter', sans-serif; font-size: 0.62rem; font-weight: 600; }
+  .bk-acc-title { font-size: 0.94rem; }
+  .bk-acc-inner { font-size: 0.88rem; }
+  .bk-step { font-size: 0.84rem; }
+  .bk-tip { font-size: 0.8rem; }
+  .bk-cta-desc { font-size: 0.96rem; }
+  .bk-footer-desc { font-size: 0.82rem; }
+  .bk-footer-disc { font-size: 0.7rem; }
+  .bk-footer-copy { font-size: 0.6rem; }
+  .suite-cross-link { font-family: 'Inter', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.04em; }
+
+  @media (max-width: 600px) {
+    .bk-hero-version { font-size: 0.64rem; letter-spacing: 0.1em; }
+    .bk-hero-desc { font-size: 0.78rem; }
+    .bk-meter-row { grid-template-columns: 54px 1fr 58px; font-size: 0.54rem; }
+    .bk-row { font-size: 0.62rem; }
+    .bk-tile-value { font-size: 0.86rem; }
+  }
   </style>
 </head>
-<body>
+<body data-active="breakout">
 
   <!-- ============================================
-       SECTION 0: ANNOUNCEMENT BAR
-       Full-width launch offer strip
+       SECTION 0: EA SUITE SWITCHER (global chrome)
+       One website · two EA sub-sites as tabs
   ============================================ -->
-  <div class="announce-bar">
-    <div class="announce-inner">
-      <span class="announce-pill"><span class="dot"></span>Live Results</span>
-      <a href="#live-monitoring" class="announce-text">1 month: <span class="g">18% ROI</span> &amp; <span class="a">18% Max DD</span> on a <span class="g">$100</span> account</a>
-      <a href="#live-monitoring" class="announce-btn">View Account →</a>
+  <header class="suite-bar" id="suiteBar">
+    <div class="suite-bar-inner">
+      <a class="suite-brand" href="#subsite-amrax" onclick="switchToSite('amrax');return false;" aria-label="EA Suite home">
+        <svg class="suite-brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+        <span class="suite-brand-name">I'AM <b>AHMAD KHAN</b></span>
+        <span class="suite-brand-sub">developed successfully profitable systems and tools over the past years</span>
+      </a>
+
+      <div class="suite-tabs" role="tablist" aria-label="Switch between EA websites">
+        <span class="suite-tab-thumb" id="suiteTabThumb" aria-hidden="true"></span>
+        <button type="button" class="suite-tab" id="tab-amrax" role="tab" aria-selected="false" aria-controls="subsite-amrax" data-target="amrax" tabindex="-1">
+          <span class="suite-tab-dot"></span>
+          <span class="suite-tab-name">AMRAX</span>
+          <span class="suite-tab-ver">v2.0</span>
+        </button>
+        <button type="button" class="suite-tab active" id="tab-breakout" role="tab" aria-selected="true" aria-controls="subsite-breakout" data-target="breakout">
+          <span class="suite-tab-dot"></span>
+          <span class="suite-tab-name">BREAKOUT EA</span>
+          <span class="suite-tab-ver">v1.0</span>
+          <span class="suite-tab-new">New</span>
+        </button>
+      </div>
+
+      <a class="suite-live" id="suiteLiveLink" href="#bk-live-monitoring">
+        <span class="live-pulse-green"></span>
+        <span class="suite-live-text">Live Accounts</span>
+      </a>
     </div>
-  </div>
+  </header>
+
+  <!-- ============================================
+       SUB-SITE 1: AMRAX v2.0
+  ============================================ -->
+  <div class="subsite" id="subsite-amrax" data-site="amrax" role="tabpanel" aria-labelledby="tab-amrax" aria-hidden="true">
 
   <!-- ============================================
        SECTION 1: NAVBAR
@@ -2471,6 +3391,12 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
+
+        <button type="button" class="suite-cross-link reveal delay-500" onclick="switchToSite('breakout')">
+          <span class="suite-cross-new">NEW</span>
+          Breakout EA <b>v1.0</b> is live
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
       </div>
 
       <!-- RIGHT: Founder Image -->
@@ -2693,83 +3619,15 @@
       <div class="monitoring-heading">
         <p class="section-label reveal" style="text-align:center;">Real-Time Verification</p>
         <h2 class="section-title reveal delay-100" style="text-align:center;">Monitor <span class="text-gold-gradient">Live Accounts</span></h2>
-        <p class="section-desc reveal delay-200" style="text-align:center;">Start with the verified real-money account below, then compare the investor accounts. Login with the investor password to watch AMRAX live.</p>
+        <p class="section-desc reveal delay-200" style="text-align:center;">Demo accounts running AMRAX in different risk modes. Login with the investor password in MT5 to watch each one live.</p>
 
         
-      </div>
-
-      <!-- Featured Real-Money Account -->
-      <div class="real-account-wrap reveal delay-200">
-        <div class="real-account-card">
-          <div class="featured-top-line"></div>
-          <div class="real-account-ribbon">Featured · Real Money</div>
-
-          <div class="real-account-grid">
-            <div class="real-account-left">
-              <div class="real-live-feed">
-                <span class="real-live-badge"><span class="live-dot"></span>New · Real Live Account</span>
-                <span class="real-live-meta">Exness · MT5 Real</span>
-              </div>
-
-              <h3 class="real-account-name">My 100$ AMRAX <span class="text-gold-gradient">v2.0</span></h3>
-              <p class="real-account-company">Exness Technologies Ltd · Account #253724199</p>
-              <span class="running-time real-account-running" data-start="2026-10-20"></span>
-
-              <div class="real-account-stats">
-                <div class="real-stat">
-                  <span class="real-stat-value green">+18%</span>
-                  <span class="real-stat-label">Total ROI</span>
-                </div>
-                <div class="real-stat">
-                  <span class="real-stat-value red">18%</span>
-                  <span class="real-stat-label">Max Drawdown</span>
-                </div>
-                <div class="real-stat">
-                  <span class="real-stat-value gold">1 month</span>
-                  <span class="real-stat-label">Running Time</span>
-                </div>
-                <div class="real-stat">
-                  <span class="real-stat-value">10,000 <span class="real-stat-unit">USC</span></span>
-                  <span class="real-stat-label">Balance</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="real-account-right">
-              <div class="real-terminal-head">
-                <span>MT5 Investor Access</span>
-                <span class="real-terminal-status">● Live</span>
-              </div>
-              <div class="terminal real-terminal">
-                <div class="terminal-row">
-                  <span class="terminal-label">Server</span>
-                  <span class="terminal-value" id="server5">Exness-MT5Real34</span>
-                </div>
-                <div class="terminal-row">
-                  <span class="terminal-label">Login</span>
-                  <span class="terminal-value" id="login5">253724199</span>
-                </div>
-                <div class="terminal-row">
-                  <span class="terminal-label">Investor Password</span>
-                  <span class="terminal-value" id="pass5">100$Amraxv2</span>
-                </div>
-              </div>
-              <button class="copy-creds-btn real-copy-btn" onclick="copyCredentials('server5','login5','pass5')">
-                Copy MT5 Credentials
-              </button>
-               <button class="view-setfile-btn" onclick="openSetFilePopup('seq11')" style="width:100%;margin-top:8px;">
-                 View set file
-               </button>
-              <p class="real-account-note">Investor (read-only) password · real-money account</p>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Investor Accounts Divider -->
       <div class="investor-accounts-head reveal delay-300">
         <span class="investor-line"></span>
-        <span class="investor-label">Investor Accounts</span>
+        <span class="investor-label">Demo Accounts</span>
         <span class="investor-line"></span>
       </div>
 
@@ -2809,6 +3667,19 @@
             <div class="terminal-row">
               <span class="terminal-label">Investor Password</span>
               <span class="terminal-value" id="pass1">Amrax$1000</span>
+            </div>
+          </div>
+
+          <!-- Live MT5 sync -->
+          <div class="live-sync offline" data-login="26003520">
+            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+            <div class="live-sync-grid">
+              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
             </div>
           </div>
 
@@ -2858,6 +3729,19 @@
             </div>
           </div>
 
+          <!-- Live MT5 sync -->
+          <div class="live-sync offline" data-login="474981079">
+            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+            <div class="live-sync-grid">
+              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
+            </div>
+          </div>
+
           <!-- Copy Button -->
           <button class="copy-creds-btn" onclick="copyCredentials('server2','login2','pass2')">
             Copy MT5 Credentials
@@ -2901,6 +3785,19 @@
             <div class="terminal-row">
               <span class="terminal-label">Investor Password</span>
               <span class="terminal-value" id="pass4">Amraxv2@</span>
+            </div>
+          </div>
+
+          <!-- Live MT5 sync -->
+          <div class="live-sync offline" data-login="472894849">
+            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+            <div class="live-sync-grid">
+              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
             </div>
           </div>
 
@@ -3269,8 +4166,8 @@
     <!-- Content -->
     <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:60px 24px 40px;">
 
-      <!-- Footer Grid: Links + CTA -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:48px;">
+      <!-- Footer Grid: Brand -->
+      <div style="display:grid;grid-template-columns:1fr;gap:48px;margin-bottom:48px;">
 
         <!-- Left: Brand -->
         <div>
@@ -3289,20 +4186,6 @@
           </div>
         </div>
 
-        <!-- Right: Quick Links + CTA -->
-        <div style="display:flex;flex-direction:column;align-items:flex-end;text-align:right;">
-          <p style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--text-muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:16px;">Quick Links</p>
-          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
-            <a href="set-files.html" class="footer-link" style="font-size:0.8rem;color:var(--text-secondary);text-decoration:none;transition:all 0.3s;">Set Files</a>
-            <a href="#features" class="footer-link" style="font-size:0.8rem;color:var(--text-secondary);text-decoration:none;transition:all 0.3s;">Features</a>
-            <a href="#pricing" class="footer-link" style="font-size:0.8rem;color:var(--text-secondary);text-decoration:none;transition:all 0.3s;">Pricing</a>
-            <a href="#live-monitoring" class="footer-link" style="font-size:0.8rem;color:var(--text-secondary);text-decoration:none;transition:all 0.3s;">Live Accounts</a>
-          </div>
-          <a href="#pricing" class="btn-gold" style="padding:12px 28px;font-size:0.72rem;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Get Started
-          </a>
-        </div>
       </div>
 
       <!-- Bottom Bar -->
@@ -3412,6 +4295,794 @@
       <button type="button" class="lb-btn" data-act="close" aria-label="Close viewer">✕</button>
     </div>
     <span class="lb-hint">Pinch / scroll to zoom · drag to pan · double-tap to zoom · Esc to close</span>
+  </div>
+
+  </div><!-- /#subsite-amrax -->
+
+  <!-- ============================================================
+       SUB-SITE 2: BREAKOUT EA v1.0
+  ============================================================ -->
+  <div class="subsite is-active" id="subsite-breakout" data-site="breakout" role="tabpanel" aria-labelledby="tab-breakout">
+
+    <!-- LAUNCH ANNOUNCEMENT (Breakout only) -->
+    <div class="bk-announce" role="region" aria-label="Launch announcement">
+      <div class="bk-ann-track">
+        <div class="bk-ann-group">
+          <span class="bk-ann-pill"><i></i>NEW</span>
+          <span class="bk-ann-text">AHMAD KHAN Latest EA Is Live</span>
+          <span class="bk-ann-strong">Smarter. Stronger. More Advanced.</span>
+          <span class="bk-ann-star">✦</span>
+        </div>
+        <div class="bk-ann-group" aria-hidden="true">
+          <span class="bk-ann-pill"><i></i>NEW</span>
+          <span class="bk-ann-text">AHMAD KHAN Latest EA Is Live</span>
+          <span class="bk-ann-strong">Smarter. Stronger. More Advanced.</span>
+          <span class="bk-ann-star">✦</span>
+        </div>
+        <div class="bk-ann-group" aria-hidden="true">
+          <span class="bk-ann-pill"><i></i>NEW</span>
+          <span class="bk-ann-text">AHMAD KHAN Latest EA Is Live</span>
+          <span class="bk-ann-strong">Smarter. Stronger. More Advanced.</span>
+          <span class="bk-ann-star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared vector icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="bkIcoWa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+      <symbol id="bkIcoCheck" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="bkIcoArrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="12 5 19 12 12 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <!-- BREAKOUT NAVBAR -->
+    <nav>
+      <a href="#bk-hero" class="nav-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+        <span class="nav-logo-text">BREAKOUT</span>
+        <span class="nav-badge v2-tag">EA v1.0</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#bk-features">Features</a>
+        <a href="breakout-set-files.html">Set Files</a>
+        <a href="#bk-live-monitoring">Live Accounts</a>
+        <a href="#bk-pricing">Pricing</a>
+        <a href="#bk-testimonials">Reviews</a>
+        <a href="#bk-deployment-guide">Setup Guide</a>
+      </div>
+
+      <a href="https://wa.me/923179897517?text=Assalam-O-Alaikom%20Ahmad%2C%20i%20am%20impress%20from%20your%20Breakout%20EA%2C%20i%20want%20to%20purchase%20it." target="_blank" rel="noopener noreferrer" class="bk-nav-cta">
+        GET BREAKOUT EA
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+      <button class="mobile-menu-btn" onclick="document.getElementById('bkMobileMenu').classList.toggle('open')" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div id="bkMobileMenu" class="mobile-menu">
+      <a href="#bk-features" onclick="document.getElementById('bkMobileMenu').classList.remove('open')">Features</a>
+      <a href="breakout-set-files.html" onclick="document.getElementById('bkMobileMenu').classList.remove('open')">Set Files</a>
+      <a href="#bk-live-monitoring" onclick="document.getElementById('bkMobileMenu').classList.remove('open')">Live Accounts</a>
+      <a href="#bk-pricing" onclick="document.getElementById('bkMobileMenu').classList.remove('open')">Pricing</a>
+      <a href="#bk-testimonials" onclick="document.getElementById('bkMobileMenu').classList.remove('open')">Reviews</a>
+      <a href="#bk-deployment-guide" onclick="document.getElementById('bkMobileMenu').classList.remove('open')">Setup Guide</a>
+      <a href="https://wa.me/923179897517?text=Assalam-O-Alaikom%20Ahmad%2C%20i%20am%20impress%20from%20your%20Breakout%20EA%2C%20i%20want%20to%20purchase%20it." target="_blank" rel="noopener noreferrer" class="bk-btn" onclick="document.getElementById('bkMobileMenu').classList.remove('open')" style="width:100%;margin-top:18px;">
+        GET BREAKOUT EA
+        <svg width="14" height="14"><use href="#bkIcoArrow"/></svg>
+      </a>
+    </div>
+
+    <!-- BREAKOUT HERO -->
+    <section id="bk-hero" class="bk-hero">
+      <div class="bk-hero-glow"></div>
+      <div class="bk-hero-grid"></div>
+
+      <div class="bk-hero-inner">
+        <div class="bk-hero-left">
+          <div class="bk-hero-badge reveal">
+            <span class="live-pulse-green"></span>
+            <span>BUILT FOR <span class="bk-badge-sep"></span> <b>METATRADER 5 (MT5)</b></span>
+          </div>
+
+          <h1 class="bk-hero-title reveal delay-100">BREAKOUT<span class="bk-hero-sup">EA</span></h1>
+          <p class="bk-hero-version reveal delay-100"><span class="bk-ver-chip">v1.0</span> HIGH / LOW CONTINUATION SCALPER</p>
+
+          <p class="bk-hero-tagline reveal delay-200">
+            A fully-automated breakout system that trades <span class="bk-hl">structure breaks</span> with an <span class="bk-hl">aggressive trailing engine</span> and multi-layer protection.
+          </p>
+
+          <p class="bk-hero-desc reveal delay-300">
+            Precision entries at the extremes. Disciplined exits on the trail. No guesswork.
+          </p>
+
+          <div class="bk-hero-ctas reveal delay-400">
+            <a href="#bk-pricing" class="bk-btn">
+              Get Breakout EA
+              <svg width="15" height="15"><use href="#bkIcoArrow"/></svg>
+            </a>
+            <a href="#bk-features" class="bk-btn-outline">
+              Explore Features
+              <svg width="14" height="14"><use href="#bkIcoArrow"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bk-hero-right reveal delay-300">
+          <div class="bk-panel-stage">
+            <div class="bk-panel-glow"></div>
+
+            <!-- Recreated EA on-chart panel -->
+            <div class="bk-panel" role="img" aria-label="Breakout EA on-chart panel preview: balance, equity, performance, trades and risk meters">
+              <div class="bk-panel-scan"></div>
+
+              <div class="bk-panel-head">
+                <div class="bk-panel-brand">
+                  <span class="bk-panel-logo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+                  </span>
+                  <span>
+                    <span class="bk-panel-name">BREAKOUT EA</span>
+                    <span class="bk-panel-by">by Ahmad Khan</span>
+                  </span>
+                </div>
+                <span class="bk-panel-pill"><span class="bk-dot"></span>BACKTEST · 10M</span>
+              </div>
+
+              <div class="bk-tiles">
+                <div class="bk-tile">
+                  <span class="bk-tile-label">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M16 15h.01"/></svg>
+                    BALANCE
+                  </span>
+                  <span class="bk-tile-value">1,000.00</span>
+                </div>
+                <div class="bk-tile">
+                  <span class="bk-tile-label">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M4 8h16"/><path d="M7 8l-4 7a4 4 0 0 0 8 0z"/><path d="M17 8l-4 7a4 4 0 0 0 8 0z"/></svg>
+                    EQUITY
+                  </span>
+                  <span class="bk-tile-value">2,795.53</span>
+                </div>
+                <div class="bk-tile">
+                  <span class="bk-tile-label">
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+                    PROFIT
+                  </span>
+                  <span class="bk-tile-value up">+1,795.53</span>
+                </div>
+              </div>
+
+              <div class="bk-pcard">
+                <div class="bk-pcard-head">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
+                  PERFORMANCE · 10M
+                </div>
+                <div class="bk-row"><span>Total Return</span><span class="up">+179.5%</span></div>
+                <div class="bk-row"><span>Max Drawdown</span><span class="down">4.08%</span></div>
+                <div class="bk-row"><span>Avg / Month</span><span class="up">+9%</span></div>
+                <div class="bk-row"><span>Min / Month</span><span class="up">+2%</span></div>
+              </div>
+
+              <div class="bk-pcard">
+                <div class="bk-pcard-head">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  TRADES · REAL TICKS
+                </div>
+                <div class="bk-row"><span>Trades</span><span class="bk-trades"><b>403</b><i></i><span class="up">W 317</span><i></i><span class="down">L 86</span></span></div>
+                <div class="bk-meter-row"><span>Win Rate</span><span class="bk-meter"><i style="--w:78.7%"></i></span><span class="bk-meter-val">78.7%</span></div>
+                <div class="bk-meter-row"><span>Max DD</span><span class="bk-meter"><i class="warn" style="--w:40.8%"></i></span><span class="bk-meter-val">4.08%</span></div>
+                <div class="bk-row"><span>Profit Factor</span><span class="up">5.14</span></div>
+              </div>
+
+              <div class="bk-panel-foot">
+                <span class="bk-dot"></span>XAUUSD · H1 · 10M REAL TICKS
+                <span>BACKTESTED</span>
+              </div>
+
+              <button type="button" class="bk-viewset" onclick="bkOpenSet()">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                View Set File
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>scroll</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="rgba(28,222,168,0.5)" stroke-width="1.5">
+          <rect x="1" y="1" width="14" height="22" rx="7"/>
+          <circle cx="8" cy="7" r="2" fill="rgba(28,222,168,0.5)">
+            <animate attributeName="cy" values="7;15;7" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </section>
+
+    <!-- DEMO VIDEO (gif-style loop, no sound, no controls) -->
+    <section id="bk-demo" class="bk-demo-section">
+      <div class="bk-demo-inner">
+        <div class="bk-demo-head reveal">
+          <p class="section-label">See it in action</p>
+          <h2 class="section-title">See how <span class="text-gold-gradient">Breakout EA</span> extremely fast trail the stop</h2>
+        </div>
+        <div class="bk-demo-frame reveal delay-100" id="bkDemoFrame">
+          <div class="bk-demo-glow"></div>
+          <span class="bk-demo-chip"><i></i>Live Demo · Loop</span>
+          <button type="button" class="bk-demo-fs" onclick="bkFullscreen()" aria-label="Fullscreen" title="Fullscreen">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+          <video class="bk-demo-video" data-loop autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Breakout EA demo loop">
+            <source src="Breakout%20EA%20demo%20gif.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKOUT FEATURES -->
+    <section id="bk-features" class="section-pad" style="background: radial-gradient(circle at top right, rgba(28,222,168,0.05) 0%, transparent 60%);">
+      <div class="container" style="max-width:1200px;">
+        <div style="text-align:center;margin-bottom:60px;">
+          <p class="section-label reveal">Inside the engine</p>
+          <h2 class="section-title reveal delay-100">What Makes <span class="text-gold-gradient">Breakout EA</span> Different</h2>
+          <p class="section-desc reveal delay-200">Every module is built around one idea: enter when structure breaks, exit before the market takes it back.</p>
+        </div>
+
+        <div class="bk-features-grid">
+
+          <div class="bk-feature reveal delay-100">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+              </div>
+              <span class="bk-feature-tag">Entry Core</span>
+            </div>
+            <h3 class="bk-feature-title">High / Low Breakout Entries</h3>
+            <p class="bk-feature-desc">Buy Stop above the swing high, Sell Stop below the swing low. The engine only enters when price breaks structure - continuation, never prediction.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-200">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <span class="bk-feature-tag">Exit Engine</span>
+            </div>
+            <h3 class="bk-feature-title">Aggressive Trailing Stop</h3>
+            <p class="bk-feature-desc">Four trail modes - Default, Previous Candle, Fast MA and Ichimoku Tenkan. The stop follows the move and locks profit as it extends.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-300">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <span class="bk-feature-tag">Order Flow</span>
+            </div>
+            <h3 class="bk-feature-title">Smart Pending Expiry</h3>
+            <p class="bk-feature-desc">Pending orders expire after a set number of candles, then re-arm on fresh structure. No stale orders sitting on old levels.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-400">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              </div>
+              <span class="bk-feature-tag">Profiles</span>
+            </div>
+            <h3 class="bk-feature-title">Dual Trading Profiles</h3>
+            <p class="bk-feature-desc">Fixed-pips mode for forex, or % of price mode for indices and crypto. One engine that adapts to every market.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-100">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </div>
+              <span class="bk-feature-tag">Risk</span>
+            </div>
+            <h3 class="bk-feature-title">Flexible Lot Sizing</h3>
+            <p class="bk-feature-desc">Fixed lots, or risk a % of balance, equity or free margin - position size scales with your account automatically.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-200">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              </div>
+              <span class="bk-feature-tag">Filters</span>
+            </div>
+            <h3 class="bk-feature-title">Triple Filter Stack</h3>
+            <p class="bk-feature-desc">High-impact news guard, RSI exhaustion filter and MA extreme filter - plus trading-hour and weekday scheduling.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-300">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <span class="bk-feature-tag">Guardrails</span>
+            </div>
+            <h3 class="bk-feature-title">Capital Protection</h3>
+            <p class="bk-feature-desc">Daily, weekly, monthly and total drawdown circuit-breakers, plus a profit-target auto-stop. Your capital stays protected.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+          <div class="bk-feature reveal delay-400">
+            <div class="bk-feature-top">
+              <div class="bk-feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              </div>
+              <span class="bk-feature-tag">Dashboard</span>
+            </div>
+            <h3 class="bk-feature-title">Live Canvas Panel</h3>
+            <p class="bk-feature-desc">On-chart dashboard with today / week / month P&amp;L, trade stats, win rate, profit factor and drawdown meters in real time.</p>
+            <div class="bk-feature-line"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKOUT FREE TRIAL -->
+    <section id="bk-free-trial" style="padding:80px 24px;">
+      <div class="bk-trial-card reveal">
+        <div class="bk-trial-tag"><span class="live-pulse-green"></span>Breakout EA v1.0 · Just Launched</div>
+        <h2 class="bk-trial-heading">GET <span>BREAKOUT EA</span> FOR FREE</h2>
+        <p class="bk-trial-sub">Test Breakout EA on a demo account first - every module unlocked. Watch it hunt breakouts in your own broker conditions before you commit.</p>
+        <p class="bk-trial-note">1-2 days of live-market demo testing shows exactly how it trades.</p>
+        <div class="bk-trial-actions">
+          <a href="Breakout%20EA.ex5" class="bk-btn" download="Breakout EA.ex5">
+            Download EA
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </a>
+          <a href="breakout-set-files.html" class="bk-btn-outline">Browse Set Files</a>
+          <a href="#bk-live-monitoring" class="bk-btn-outline">Watch Live Accounts</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKOUT LIVE ACCOUNTS -->
+    <section id="bk-live-monitoring" class="section-pad" style="background: radial-gradient(circle at top, rgba(17,112,104,0.14) 0%, transparent 60%);">
+      <div class="container" style="max-width:1200px;">
+        <div class="monitoring-heading">
+          <p class="section-label reveal" style="text-align:center;">Real-time verification</p>
+          <h2 class="section-title reveal delay-100" style="text-align:center;">Monitor <span class="text-gold-gradient">Live Accounts</span></h2>
+          <p class="section-desc reveal delay-200" style="text-align:center;">Two verified investor accounts running live. Login with the investor (read-only) password in MT5 to watch each account in real time.</p>
+        </div>
+
+        <div class="bk-live-grid">
+
+          <article class="bk-monitor reveal delay-100">
+            <div class="bk-monitor-top">
+              <span class="bk-monitor-feed"><span class="live-dot"></span>ACCOUNT 01</span>
+            </div>
+            <h3 class="bk-monitor-title">$180 Account <span class="bk-risk-tag low">Low Risk</span></h3>
+            <div class="bk-monitor-status">● CONNECTED</div>
+            <div class="bk-terminal">
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Balance</span><span class="bk-terminal-val">18,200 USC <em>($180)</em></span></div>
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Server</span><span class="bk-terminal-val" id="bkServer1">Exness-MT5Real34</span></div>
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Login</span><span class="bk-terminal-val" id="bkLogin1">253724199</span></div>
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Investor Password</span><span class="bk-terminal-val" id="bkPass1">100$Amraxv2</span></div>
+            </div>
+            <!-- Live MT5 sync -->
+            <div class="live-sync offline" data-login="253724199">
+              <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+              <div class="live-sync-grid">
+                <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+                <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+                <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+                <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+                <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+                <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
+              </div>
+            </div>
+            <button class="bk-copy-btn" onclick="copyCredentials('bkServer1','bkLogin1','bkPass1')">Copy MT5 Credentials</button>
+            <p class="bk-monitor-note">Investor (read-only) access · live account</p>
+          </article>
+
+          <article class="bk-monitor reveal delay-200">
+            <div class="bk-monitor-top">
+              <span class="bk-monitor-feed"><span class="live-dot"></span>ACCOUNT 02</span>
+            </div>
+            <h3 class="bk-monitor-title">$20 Account <span class="bk-risk-tag high">High Risk</span></h3>
+            <div class="bk-monitor-status">● CONNECTED</div>
+            <div class="bk-terminal">
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Balance</span><span class="bk-terminal-val">2,000 USC <em>($20)</em></span></div>
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Server</span><span class="bk-terminal-val" id="bkServer2">Exness-MT5Real50</span></div>
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Login</span><span class="bk-terminal-val" id="bkLogin2">458133346</span></div>
+              <div class="bk-terminal-row"><span class="bk-terminal-label">Investor Password</span><span class="bk-terminal-val" id="bkPass2">20$BreakoutEA</span></div>
+            </div>
+            <!-- Live MT5 sync -->
+            <div class="live-sync offline" data-login="458133346">
+              <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+              <div class="live-sync-grid">
+                <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+                <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+                <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+                <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+                <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+                <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
+              </div>
+            </div>
+            <button class="bk-copy-btn" onclick="copyCredentials('bkServer2','bkLogin2','bkPass2')">Copy MT5 Credentials</button>
+            <p class="bk-monitor-note">Investor (read-only) access · live account</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKOUT PRICING -->
+    <section id="bk-pricing" class="section-pad">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:64px;">
+          <p class="section-label reveal">License acquisition</p>
+          <h2 class="section-title reveal delay-100">Select Your <span class="text-gold-gradient">Plan</span></h2>
+          <p class="section-desc reveal delay-200">Start free, test on a demo account, and only pay when you're convinced. Contact via WhatsApp for immediate activation.</p>
+        </div>
+
+        <div class="bk-price-grid">
+
+          <div class="bk-price featured reveal delay-200">
+            <div class="bk-price-badge">Most Popular</div>
+            <p class="bk-price-tier">Single License</p>
+            <div class="pricing-old-row">
+              <p class="pricing-price featured-price">$99 <span class="pricing-price-usd">USD</span><span class="sale-badge">50% OFF</span></p>
+              <span class="pricing-old">$200</span>
+            </div>
+            <p class="bk-price-desc">One-time payment. Lifetime access to Breakout EA on a single MT5 account.</p>
+            <div class="bk-price-accounts">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              1 MT5 Account Lock
+            </div>
+            <ul class="bk-price-list">
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Future EA updates</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>1 MT5 account activation</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>WhatsApp deployment support</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Default parameter set</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>VIP WhatsApp direct line</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Custom parameter calibration</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Lifetime access, no subscription</li>
+            </ul>
+            <a href="https://wa.link/wzbt23" target="_blank" rel="noopener noreferrer" class="bk-price-cta solid">
+              <svg width="18" height="18"><use href="#bkIcoWa"/></svg>
+              Acquire License
+            </a>
+          </div>
+
+          <div class="bk-price reveal delay-300">
+            <div class="bk-price-badge" style="background: linear-gradient(135deg,#F2C875,#D9AE63);">Advance Scaling</div>
+            <p class="bk-price-tier">7 Licenses</p>
+            <div class="pricing-old-row">
+              <p class="pricing-price">$499 <span class="pricing-price-usd">USD</span><span class="sale-badge">50% OFF</span></p>
+              <span class="pricing-old">$1000</span>
+            </div>
+            <p class="bk-price-desc">Deploy Breakout EA across up to 7 MT5 accounts.</p>
+            <div class="bk-price-accounts">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              7 MT5 Accounts
+            </div>
+            <ul class="bk-price-list">
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Future EA updates</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>7 MT5 account activations</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>VIP WhatsApp direct line</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Custom parameter calibration</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>WhatsApp deployment support</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Default parameter set</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Lifetime access, no subscription</li>
+            </ul>
+            <a href="https://wa.link/r98nem" target="_blank" rel="noopener noreferrer" class="bk-price-cta ghost">
+              <svg width="18" height="18"><use href="#bkIcoWa"/></svg>
+              Acquire License
+            </a>
+          </div>
+
+          <div class="bk-price reveal delay-400">
+            <div class="bk-price-badge" style="background: linear-gradient(135deg,#F2C875,#D9AE63);">Partner Model</div>
+            <p class="bk-price-tier">Profit Share</p>
+            <div class="bk-price-value">50/50 <small>Split</small></div>
+            <p class="bk-price-desc" style="margin-top:12px;">No upfront cost. We run Breakout EA on your account and split profits 50/50 for 1 year.</p>
+            <div class="bk-price-accounts">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              1 Year Contract
+            </div>
+            <ul class="bk-price-list">
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Zero upfront cost</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>We provide the license key</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>50% profit share - you keep half</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>1 year minimum contract</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Full transparency &amp; reporting</li>
+              <li><svg width="14" height="14"><use href="#bkIcoCheck"/></svg>Minimum $1000 required for this plan</li>
+            </ul>
+            <a href="https://wa.link/1bhsm7" target="_blank" rel="noopener noreferrer" class="bk-price-cta ghost">
+              <svg width="18" height="18"><use href="#bkIcoWa"/></svg>
+              Become a Partner
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKOUT REVIEWS -->
+    <section id="bk-testimonials" style="padding:64px 24px;background:rgba(4,17,30,0.55);border-top:1px solid rgba(28,222,168,0.1);border-bottom:1px solid rgba(28,222,168,0.1);">
+      <div class="reveal" style="text-align:center;margin:0 auto 32px;">
+        <p class="section-label">Verified proof</p>
+        <h2 class="section-title">Client <span class="text-gold-gradient">Feedback</span></h2>
+      </div>
+
+      <div class="bk-reviews-grid">
+        <div class="bk-review reveal delay-100">
+          <div class="wa-badge-row"><span class="wa-badge"><svg width="14" height="14"><use href="#bkIcoWa"/></svg> Live WhatsApp Review</span></div>
+          <a href="purchase1.jpeg" target="_blank" rel="noopener"><img src="purchase1.jpeg" alt="Live WhatsApp review from a client" class="wa-shot" loading="lazy"></a>
+        </div>
+        <div class="bk-review reveal delay-200">
+          <div class="wa-badge-row"><span class="wa-badge"><svg width="14" height="14"><use href="#bkIcoWa"/></svg> Live WhatsApp Review</span></div>
+          <a href="purchase2.jpeg" target="_blank" rel="noopener"><img src="purchase2.jpeg" alt="Live WhatsApp review from a client" class="wa-shot" loading="lazy"></a>
+        </div>
+        <div class="bk-review reveal delay-300">
+          <div class="wa-badge-row"><span class="wa-badge"><svg width="14" height="14"><use href="#bkIcoWa"/></svg> Live WhatsApp Review</span></div>
+          <a href="purchase3.jpeg" target="_blank" rel="noopener"><img src="purchase3.jpeg" alt="Live WhatsApp review from a client" class="wa-shot" loading="lazy"></a>
+        </div>
+        <div class="bk-review reveal delay-400">
+          <div class="wa-badge-row"><span class="wa-badge"><svg width="14" height="14"><use href="#bkIcoWa"/></svg> Live WhatsApp Review</span></div>
+          <a href="purchase%204.jpeg" target="_blank" rel="noopener"><img src="purchase%204.jpeg" alt="Live WhatsApp review from a client" class="wa-shot" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKOUT SETUP GUIDE -->
+    <section id="bk-deployment-guide" class="section-pad" style="background: radial-gradient(circle at bottom left, rgba(28,222,168,0.04) 0%, transparent 60%);">
+      <div class="container" style="max-width:1000px;">
+        <div style="text-align:center;margin-bottom:64px;">
+          <p class="section-label reveal">Step-by-step guide</p>
+          <h2 class="section-title reveal delay-100">Setup <span class="text-gold-gradient">Guide</span></h2>
+          <p class="section-desc reveal delay-200">Follow these steps after acquiring your license to get Breakout EA running live on your account.</p>
+        </div>
+
+        <div class="bk-acc open reveal" id="bkGuide1">
+          <button class="bk-acc-btn" onclick="bkToggle('bkGuide1')">
+            <div class="bk-acc-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            </div>
+            <div>
+              <p class="bk-acc-num">Step 01</p>
+              <p class="bk-acc-title">Cloud VPS Setup - Oracle Free Tier</p>
+            </div>
+            <svg class="bk-acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="bk-acc-body">
+            <div class="bk-acc-inner">
+              <div class="bk-acc-div"></div>
+              <p>Deploy Breakout EA on a <strong style="color:#F3F7FF;">24/7 cloud server</strong> using Oracle's Always-Free VPS - zero hosting cost, enterprise-grade uptime.</p>
+              <div class="bk-steps">
+                <div class="bk-step"><span class="bk-step-num">1</span><span>Register at <span style="color:#1CDEA8;">cloud.oracle.com</span> - select <strong style="color:#F3F7FF;">Pakistan</strong> as billing territory</span></div>
+                <div class="bk-step"><span class="bk-step-num">2</span><span>Create instance in <strong style="color:#F3F7FF;">UK South (London)</strong> region - optimal latency to Exness servers</span></div>
+                <div class="bk-step"><span class="bk-step-num">3</span><span>Select Ubuntu 1GB free Server image</span></div>
+                <div class="bk-step"><span class="bk-step-num">4</span><span>Note your public IP and RDP credentials from Oracle console</span></div>
+              </div>
+              <div class="bk-tip">✦ London region provides sub-10ms latency to major Exness execution nodes - critical for order accuracy.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bk-acc reveal delay-100" id="bkGuide2">
+          <button class="bk-acc-btn" onclick="bkToggle('bkGuide2')">
+            <div class="bk-acc-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <p class="bk-acc-num">Step 02</p>
+              <p class="bk-acc-title">MetaTrader 5 Installation via RDP</p>
+            </div>
+            <svg class="bk-acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="bk-acc-body">
+            <div class="bk-acc-inner">
+              <div class="bk-acc-div"></div>
+              <p>Connect to your VPS via RDP and install the <strong style="color:#F3F7FF;">Exness MT5 Terminal</strong>.</p>
+              <div class="bk-steps">
+                <div class="bk-step"><span class="bk-step-num">1</span><span>Open Remote Desktop Connection (Windows key → type "mstsc")</span></div>
+                <div class="bk-step"><span class="bk-step-num">2</span><span>Enter your Oracle VPS IP address and login credentials</span></div>
+                <div class="bk-step"><span class="bk-step-num">3</span><span>Inside VPS: download MT5 from exness.com/trading/platforms</span></div>
+                <div class="bk-step"><span class="bk-step-num">4</span><span>Install and launch - log in with your Exness account</span></div>
+                <div class="bk-step"><span class="bk-step-num">5</span><span>Confirm server connection: green status bar in the bottom-right</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bk-acc reveal delay-200" id="bkGuide3">
+          <button class="bk-acc-btn" onclick="bkToggle('bkGuide3')">
+            <div class="bk-acc-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <p class="bk-acc-num">Step 03</p>
+              <p class="bk-acc-title">Breakout EA Activation &amp; Panel Check</p>
+            </div>
+            <svg class="bk-acc-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="bk-acc-body">
+            <div class="bk-acc-inner">
+              <div class="bk-acc-div"></div>
+              <p>Install the Breakout EA file and confirm the <strong style="color:#1CDEA8;">"Smiley Face"</strong> for live autonomous trading.</p>
+              <div class="bk-steps">
+                <div class="bk-step"><span class="bk-step-num">1</span><span>Place <strong style="color:#F3F7FF;">Breakout EA.ex5</strong> in: MetaTrader 5 → MQL5 → Experts folder</span></div>
+                <div class="bk-step"><span class="bk-step-num">2</span><span>In MT5: Tools → Options → Expert Advisors → Enable Algorithmic Trading</span></div>
+                <div class="bk-step"><span class="bk-step-num">3</span><span>Drag Breakout EA from the Navigator panel onto your chart</span></div>
+                <div class="bk-step"><span class="bk-step-num">4</span><span>Set your inputs: trading profile (fixed pips or % of price), lot type, HL bars and filters → OK</span></div>
+                <div class="bk-step"><span class="bk-step-num">5</span><span>Confirm the panel appears on-chart and the Smiley Face (😊) is shown</span></div>
+              </div>
+              <div class="bk-tip">✦ The smiley face = EA active. Frowning face = algo trading disabled. The on-chart panel shows live P&amp;L, trades and drawdown meters.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BREAKOUT FINAL CTA -->
+    <section id="bk-cta" class="bk-cta">
+      <div class="bk-cta-glow"></div>
+      <p class="section-label reveal" style="margin-bottom:24px;">Ready to deploy</p>
+      <h2 class="bk-cta-title reveal delay-100">Your Breakout Starts <span>Today</span></h2>
+      <p class="bk-cta-desc reveal delay-200">Enter on structure. Exit on discipline. Join the traders running Breakout EA v1.0 on live markets.</p>
+      <div class="bk-cta-actions reveal delay-300">
+        <a href="#bk-pricing" class="bk-btn">
+          <svg width="18" height="18"><use href="#bkIcoWa"/></svg>
+          Acquire License Now
+        </a>
+        <a href="https://www.instagram.com/amrax.ea/" target="_blank" rel="noopener noreferrer" class="bk-btn-outline">
+          Instagram: @amrax.ea
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- BREAKOUT FOOTER -->
+    <footer class="bk-footer">
+      <div class="bk-footer-wm">BREAKOUT</div>
+      <div class="bk-footer-inner">
+        <div class="bk-footer-grid">
+          <div>
+            <div class="bk-footer-brand">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1CDEA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+              <span class="bk-footer-brand-name">BREAKOUT EA</span>
+            </div>
+            <p class="bk-footer-desc">High / low continuation scalper for MetaTrader 5 - built around structure breaks, aggressive trailing and capital protection.</p>
+            <div style="display:flex;gap:10px;margin-top:18px;">
+              <a href="https://www.instagram.com/amrax.ea/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://wa.me/923179897517" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp" aria-label="WhatsApp">
+                <svg width="16" height="16"><use href="#bkIcoWa"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bk-footer-bottom">
+          <p class="bk-footer-disc">Trading involves substantial risk of loss. Past performance is not indicative of future results. Breakout EA is a software tool, not financial advice. Trade at your own discretion.</p>
+          <p class="bk-footer-copy">&copy; 2026 BREAKOUT EA · Built by Ahmad Khan · All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FEATURED SET FILE MODAL -->
+    <div class="bk-modal" id="bkSetModal" role="dialog" aria-modal="true" aria-label="Featured set file">
+      <div class="bk-modal-card">
+        <div class="bk-modal-head">
+          <span class="bk-modal-title">Featured Set File · 10M Balanced</span>
+          <button type="button" class="bk-modal-close" onclick="bkCloseSet()" aria-label="Close">&#10005;</button>
+        </div>
+        <pre class="bk-set-pre">; saved on 2026.12.11 11:47:42
+; this file contains input parameters for testing/optimizing Breakout EA expert advisor
+; to use it in the strategy tester, click Load in the context menu of the Inputs tab
+;
+; === Panel Parameters ===
+Panel_Width=300||300||1||3000||N
+Panel_Height=470||470||1||4700||N
+Panel_FontSize=9||9||1||90||N
+Panel_TextColor=10025880
+Panel_BgColor=7346457
+; === Trading Profiles ===
+Trading_Profile=1||1||0||1||N
+; === Common Trading Inputs ===
+Lot_Type=0||0||0||3||N
+Risk_Percent=2.0||2.0||0.200000||20.000000||N
+Fixed_Lots_Size=0.02||0.02||0.002000||0.200000||N
+Run_TimeFrame=16385||16385||0||49153||N
+EA_Magic=298347||298347||1||2983470||N
+Trade_Comment=H2 2026 test||H2 2026 test||0||1000000||N
+Start_Hour=9||9||0||23||N
+End_Hour=18||18||0||23||N
+HL_Bars=15||15||1||150||N
+Order_Expire_Bars=5||5||1||50||N
+Hide_Indicators=true||false||0||true||N
+; === Fixed Pips Profile Inputs ===
+Fixed_TP_Points=200||200||1||2000||N
+Fixed_SL_Points=200||200||1||2000||N
+Fixed_Trigger_Points=20||20||1||200||N
+Fixed_TrailSL_Points=10||10||1||100||N
+Fixed_MinOrderDist_Pts=100||100||1||1000||N
+; === as % of Price Profile Inputs === (effective only under Pct_
+Pct_TP=0.38||0.38||0.038000||3.800000||N
+Pct_SL=0.35||0.35||0.035000||3.500000||N
+Pct_TrailSL=9.0||9.0||0.900000||90.000000||N
+Pct_Trigger=6.0||6.0||0.600000||60.000000||N
+Pct_MinOrderDist=35||35||3.500000||350.000000||N
+; === Trading Allowed by Days ===
+Trade_Monday=true||false||0||true||N
+Trade_Tuesday=true||false||0||true||N
+Trade_Wednesday=true||false||0||true||N
+Trade_Thursday=true||false||0||true||N
+Trade_Friday=true||false||0||true||N
+Trade_Saturday=false||false||0||true||N
+Trade_Sunday=false||false||0||true||N
+; === Propfirm Rule Settings ===
+Use_Propfirm_Rules=false||false||0||true||N
+Prop_InitialBalance=1000.0||1000.0||100.000000||10000.000000||N
+Prop_ProfitTarget=10.0||10.0||1.000000||100.000000||N
+Prop_ChallengeStart=0||0||1||10||N
+Prop_ChallengeDays=30||30||1||300||N
+Prop_MaxDailyDD=4.0||4.0||0.400000||40.000000||N
+Prop_MaxWeeklyDD=7.0||7.0||0.700000||70.000000||N
+Prop_MaxMonthlyDD=9.0||9.0||0.900000||90.000000||N
+Prop_MaxTotalDD=9.0||9.0||0.900000||90.000000||N
+MinHoldMinutes=0||0||1||10||N
+; === Trailing Stop Management ===
+TSL_Type=0||0||0||3||N
+TSL_Candles=1||1||1||10||N
+TSL_MA_Period=5||5||1||50||N
+TSL_Tenkan_Period=9||9||1||90||N
+; === Filters ===
+Use_News_Filter=false||false||0||true||N
+News_MinBefore=30||30||1||300||N
+News_MinAfter=30||30||1||300||N
+Use_RSI_Filter=false||false||0||true||N
+RSI_Period=14||14||1||140||N
+RSI_Overbought=80.0||80.0||8.000000||800.000000||N
+RSI_Oversold=20.0||20.0||2.000000||200.000000||N
+Use_MA_Filter=false||false||0||true||N
+MA_Filter_Period=200||200||1||2000||N
+MA_Extreme_Pct=1.0||1.0||0.100000||10.000000||N
+; === Preset Runner (fast multi-set testing) ===
+Preset_Select=0||0||1||10||N
+</pre>
+        <div class="bk-modal-actions">
+          <a class="bk-btn" href="breakout-set-files/featured-10m.set" download="BreakoutEA-featured-10m.set" style="padding:11px 18px;font-size:0.7rem;">Download .set</a>
+          <button type="button" class="bk-btn-outline" onclick="bkCloseSet()" style="padding:11px 18px;font-size:0.7rem;">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /#subsite-breakout -->
+
+  <!-- ============================================================
+       TAB-SWITCH TRANSITION OVERLAY
+  ============================================================ -->
+  <div class="site-wipe" id="siteWipe" data-accent="breakout" aria-hidden="true">
+    <div class="sw-panel sw-panel-b"></div>
+    <div class="sw-panel sw-panel-a"></div>
+    <div class="sw-content">
+      <span class="sw-kicker">Switching to</span>
+      <span class="sw-name" id="siteWipeName">BREAKOUT EA</span>
+      <span class="sw-ver" id="siteWipeVer">v1.0</span>
+    </div>
   </div>
 
   <!-- ============================================
@@ -4123,6 +5794,352 @@ ShowPanel=true`
       });
     })();
 
+  </script>
+
+  <!-- ============================================
+       EA SUITE SWITCHER + BREAKOUT UI
+  ============================================ -->
+  <script>
+    // --- Breakout accordion ---
+    function bkToggle(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    // --- Demo video fullscreen ---
+    function bkFullscreen() {
+      var el = document.getElementById('bkDemoFrame');
+      if (!el) return;
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) { var ep = ex.call(document); if (ep && ep.catch) ep.catch(function () {}); }
+        return;
+      }
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req) return;
+      var p = req.call(el);
+      if (p && p.catch) p.catch(function () {});
+    }
+
+    // --- Breakout featured set file modal ---
+    function bkOpenSet() {
+      var m = document.getElementById('bkSetModal');
+      if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    }
+    function bkCloseSet() {
+      var m = document.getElementById('bkSetModal');
+      if (m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+    }
+    document.addEventListener('click', function (e) {
+      var m = document.getElementById('bkSetModal');
+      if (m && m.classList.contains('open') && e.target === m) bkCloseSet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') bkCloseSet();
+    });
+
+    (function () {
+      var wipe     = document.getElementById('siteWipe');
+      var wipeName = document.getElementById('siteWipeName');
+      var wipeVer  = document.getElementById('siteWipeVer');
+      var thumb    = document.getElementById('suiteTabThumb');
+      var liveLink = document.getElementById('suiteLiveLink');
+      var tabs     = Array.prototype.slice.call(document.querySelectorAll('.suite-tab'));
+      var subsites = {
+        amrax:    document.getElementById('subsite-amrax'),
+        breakout: document.getElementById('subsite-breakout')
+      };
+      var meta = {
+        amrax:    { name: 'AMRAX',       ver: 'v2.0', live: '#live-monitoring' },
+        breakout: { name: 'BREAKOUT EA', ver: 'v1.0', live: '#bk-live-monitoring' }
+      };
+      var scrollPos = { amrax: 0, breakout: 0 };
+      var current = 'breakout';
+      var busy = false;
+
+      function reducedMotion() {
+        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function placeThumb() {
+        var active = document.querySelector('.suite-tab.active');
+        if (!active || !thumb) return;
+        var r  = active.getBoundingClientRect();
+        var pr = active.parentElement.getBoundingClientRect();
+        thumb.style.width = r.width + 'px';
+        thumb.style.transform = 'translateX(' + (r.left - pr.left) + 'px)';
+      }
+
+      function applyState(target, skipScroll) {
+        Object.keys(subsites).forEach(function (key) {
+          var el = subsites[key];
+          if (!el) return;
+          var on = key === target;
+          el.classList.toggle('is-active', on);
+          el.setAttribute('aria-hidden', on ? 'false' : 'true');
+        });
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-target') === target;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        document.body.setAttribute('data-active', target);
+        document.documentElement.setAttribute('data-active', target);
+        if (liveLink) liveLink.setAttribute('href', meta[target].live);
+        current = target;
+        try { localStorage.setItem('ea-suite-tab', target); } catch (e) {}
+        // remember the tab in the URL so a refresh re-opens the same one
+        try { history.replaceState(null, '', '#site-' + target); } catch (e) {}
+        placeThumb();
+        if (!skipScroll) {
+          // restore this site's scroll position instantly (the smooth CSS behaviour would animate it)
+          var htmlEl = document.documentElement;
+          var prevBehavior = htmlEl.style.scrollBehavior;
+          htmlEl.style.scrollBehavior = 'auto';
+          try {
+            window.scrollTo({ top: scrollPos[target] || 0, left: 0, behavior: 'instant' });
+          } catch (err) {
+            window.scrollTo(0, scrollPos[target] || 0);
+          }
+          htmlEl.style.scrollBehavior = prevBehavior;
+        }
+        // let responsive canvases (footer particles etc.) recalc after the swap
+        window.dispatchEvent(new Event('resize'));
+      }
+
+      window.switchToSite = function (target, instant) {
+        if (!subsites[target] || target === current || busy) return;
+        scrollPos[current] = window.scrollY;
+
+        if (instant || reducedMotion() || !wipe) { applyState(target); return; }
+
+        busy = true;
+        wipe.setAttribute('data-accent', target);
+        wipeName.textContent = meta[target].name;
+        wipeVer.textContent  = meta[target].ver;
+        void wipe.offsetWidth; // restart animation
+        wipe.classList.add('run');
+
+        setTimeout(function () { applyState(target); }, 480);
+        setTimeout(function () { wipe.classList.remove('run'); busy = false; }, 1200);
+      };
+
+      // --- tab clicks + keyboard ---
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { switchToSite(t.getAttribute('data-target')); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var i = tabs.indexOf(t);
+          var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          switchToSite(next.getAttribute('data-target'));
+        });
+      });
+
+      // --- restore the last active tab (survives refresh) or a deep link from the URL hash ---
+      var initHash = location.hash;
+      var deepBk = initHash === '#site-breakout' || initHash.indexOf('#bk-') === 0;
+      var deepAm = initHash === '#site-amrax';
+      if (deepBk || deepAm) {
+        var bkEl = initHash.indexOf('#bk-') === 0 ? document.querySelector(initHash) : null;
+        applyState(deepBk ? 'breakout' : 'amrax', true);
+        if (bkEl) {
+          try { bkEl.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+          catch (err) { bkEl.scrollIntoView(); }
+        }
+      } else {
+        var savedTab = null;
+        try { savedTab = localStorage.getItem('ea-suite-tab'); } catch (e) {}
+        if (savedTab === 'breakout' || savedTab === 'amrax') applyState(savedTab, true);
+      }
+
+      // --- thumb position: after fonts/layout settle ---
+      placeThumb();
+      window.addEventListener('resize', placeThumb);
+      window.addEventListener('load', placeThumb);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeThumb);
+      setTimeout(placeThumb, 400);
+
+      // --- nav scrolled state for every nav (AMRAX + Breakout) ---
+      var navs = document.querySelectorAll('nav');
+      window.addEventListener('scroll', function () {
+        var scrolled = window.scrollY > 50;
+        navs.forEach(function (n) { n.classList.toggle('scrolled', scrolled); });
+      }, { passive: true });
+
+      // --- keep the demo loop playing (muted autoplay, no controls) ---
+      document.querySelectorAll('video[data-loop]').forEach(function (v) {
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+
+      // --- close Breakout mobile menu on outside click / escape ---
+      var bkMenu = document.getElementById('bkMobileMenu');
+      if (bkMenu) {
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('.mobile-menu-btn') : null;
+          if (bkMenu.classList.contains('open') && !bkMenu.contains(e.target) && !(btn && btn.closest('#subsite-breakout'))) {
+            bkMenu.classList.remove('open');
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') bkMenu.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+
+  <!-- Latest VPS bridge snapshot (shown when the live feed is unreachable) -->
+  <script>window.LIVE_STATS_FALLBACK = {"updated":"2026-12-11T17:30:05Z","source":"MT5 VPS bridge snapshot","accounts":{"253724199":{"server":"Exness-MT5Real34","currency":"USC","unit":"cents","balance":18225.2,"equity":18225.2,"day":{"profit":18,"trades":18,"wins":5,"losses":13},"month":{"profit":24.1,"trades":19,"wins":6,"losses":13},"total":{"profit":2427.2,"trades":1314,"wins":985,"losses":329}},"458133346":{"server":"Exness-MT5Real50","currency":"USC","unit":"cents","balance":2114.1,"equity":2114.1,"day":{"profit":-13.1,"trades":1,"wins":0,"losses":1},"month":{"profit":114.1,"trades":4,"wins":3,"losses":1},"total":{"profit":114.1,"trades":4,"wins":3,"losses":1}}}};</script>
+
+  <!-- ============================================
+       LIVE MT5 STATS SYNC
+       Reads live-stats.json written by the MT5 bridge
+       (see mt5-bridge/README.md) and fills every card.
+  ============================================ -->
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.live-sync'));
+      if (!cards.length) return;
+
+      function getPath(obj, path) {
+        return path.split('.').reduce(function (acc, key) {
+          return (acc && acc[key] !== undefined) ? acc[key] : undefined;
+        }, obj);
+      }
+
+      function fmtNum(v) {
+        return Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtMoney(v, unit) {
+        if (v === undefined || v === null || isNaN(Number(v))) return '--';
+        var n = Number(v);
+        if (unit === 'cents') n = n / 100;
+        return (n > 0 ? '+' : '') + fmtNum(n);
+      }
+
+      function timeAgo(iso) {
+        if (!iso) return 'updated';
+        var then = new Date(iso).getTime();
+        if (isNaN(then)) return 'updated';
+        var mins = Math.max(0, Math.round((Date.now() - then) / 60000));
+        if (mins < 1) return 'just now';
+        if (mins < 60) return mins + 'm ago';
+        var hrs = Math.round(mins / 60);
+        if (hrs < 24) return hrs + 'h ago';
+        return Math.round(hrs / 24) + 'd ago';
+      }
+
+      function fmtPct(v, balance) {
+        if (v === undefined || v === null || isNaN(Number(v))) return '--';
+        var bal = Number(balance);
+        if (!bal || bal <= 0) return '--';
+        var pct = Number(v) / bal * 100;
+        return (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
+      }
+
+      function setCard(card, acc, updated) {
+        card.classList.remove('offline');
+        card.classList.add('online');
+        ['day.profit', 'month.profit', 'total.profit'].forEach(function (f) {
+          var el = card.querySelector('[data-field="' + f + '"]');
+          if (!el) return;
+          var txt = fmtPct(getPath(acc, f), acc.balance);
+          el.textContent = txt;
+          el.className = (txt.charAt(0) === '+') ? 'up' : (txt.charAt(0) === '-' ? 'down' : '');
+        });
+        ['total.trades', 'total.wins', 'total.losses'].forEach(function (f) {
+          var el = card.querySelector('[data-field="' + f + '"]');
+          var v = getPath(acc, f);
+          if (el) el.textContent = (v === undefined || v === null) ? '--' : v;
+        });
+        var t = card.querySelector('[data-sync-time]');
+        if (t) t.textContent = timeAgo(updated);
+      }
+
+      function markOffline(card) {
+        card.classList.add('offline');
+        card.classList.remove('online');
+        var t = card.querySelector('[data-sync-time]');
+        if (t) t.textContent = 'awaiting feed';
+      }
+
+      var timer = null;
+      var failures = 0;
+      var fallback = window.LIVE_STATS_FALLBACK || null;
+
+      function schedule(ms) {
+        clearTimeout(timer);
+        timer = setTimeout(load, ms);
+      }
+
+      // last known snapshot (baked in from the VPS bridge output) shown
+      // whenever the live feed is not reachable
+      function applyFallback() {
+        cards.forEach(function (card) {
+          var login = card.getAttribute('data-login');
+          var acc = fallback && fallback.accounts && fallback.accounts[login];
+          if (acc && !acc.error) {
+            setCard(card, acc, fallback.updated);
+            card.classList.add('snapshot');
+            var t = card.querySelector('[data-sync-time]');
+            if (t) t.textContent = 'snapshot · ' + timeAgo(fallback.updated);
+          } else {
+            markOffline(card);
+          }
+        });
+      }
+
+      var missing = {};
+
+      function fetchJson(name) {
+        return fetch(name + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+      }
+
+      function perAccount(card, login, base) {
+        var accounts = (base && base.accounts) || {};
+        if (accounts[login]) return Promise.resolve({ card: card, acc: accounts[login], updated: base.updated });
+        // remember missing files so we don't spam 404s every 30s
+        if (missing[login] && Date.now() - missing[login] < 300000) return Promise.resolve({ card: card, acc: null });
+        return fetchJson('live-stats-' + login + '.json').then(function (d) {
+          delete missing[login];
+          return { card: card, acc: d && d.accounts && d.accounts[login], updated: d && d.updated };
+        }, function () {
+          missing[login] = Date.now();
+          return { card: card, acc: null };
+        });
+      }
+
+      function load() {
+        // only real web deployments can serve the stats files
+        if (!/^https?:$/.test(location.protocol)) { applyFallback(); return; }
+
+        fetchJson('live-stats.json').then(function (d) { return d; }, function () { return null; })
+          .then(function (base) {
+            return Promise.all(cards.map(function (card) {
+              return perAccount(card, card.getAttribute('data-login'), base);
+            }));
+          })
+          .then(function (results) {
+            var any = false;
+            results.forEach(function (r) {
+              if (r.acc && !r.acc.error) { r.card.classList.remove('snapshot'); setCard(r.card, r.acc, r.updated); any = true; }
+              else markOffline(r.card);
+            });
+            failures = any ? 0 : failures + 1;
+            if (!any && fallback) applyFallback();
+            // back off quietly when the feed is not deployed
+            schedule(any ? 30000 : (failures > 2 ? 300000 : 30000));
+          });
+      }
+
+      load();
+    })();
   </script>
 
 </body>
