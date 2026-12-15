@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-active="breakout">
+<html lang="en" data-active="amrax">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
@@ -2467,6 +2467,22 @@
     50%      { box-shadow: 0 0 0 1.5px rgba(2,18,13,0.25), 0 0 16px rgba(28,222,168,0.9); }
   }
   @keyframes newBadgeShine { 0%, 55% { left: -80%; } 100% { left: 130%; } }
+
+  /* Maintenance / down tab */
+  .suite-tab.down {
+    display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center;
+    gap: 3px 8px; cursor: not-allowed; pointer-events: none;
+    color: #6E7780; border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.015);
+  }
+  .suite-tab.down .suite-tab-name { text-decoration: line-through; text-decoration-color: rgba(255,77,98,0.85); text-decoration-thickness: 1.5px; }
+  .suite-tab.down .suite-tab-ver, .suite-tab.down .suite-tab-dot { opacity: 0.5; }
+  .suite-tab.down .suite-tab-new { display: none; }
+  .suite-tab-down-note {
+    grid-column: 1 / -1; justify-self: center;
+    font-family: 'Inter', sans-serif; font-size: 0.46rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #FF7A6B; white-space: nowrap;
+  }
   .suite-tab-thumb {
     position: absolute; top: 3px; bottom: 3px; left: 0; width: 140px; border-radius: 999px;
     background: linear-gradient(135deg, var(--acc-2) 0%, var(--acc) 55%, var(--acc-dim) 100%);
@@ -3259,7 +3275,7 @@
   }
   </style>
 </head>
-<body data-active="breakout">
+<body data-active="amrax">
 
   <!-- ============================================
        SECTION 0: EA SUITE SWITCHER (global chrome)
@@ -3275,20 +3291,21 @@
 
       <div class="suite-tabs" role="tablist" aria-label="Switch between EA websites">
         <span class="suite-tab-thumb" id="suiteTabThumb" aria-hidden="true"></span>
-        <button type="button" class="suite-tab" id="tab-amrax" role="tab" aria-selected="false" aria-controls="subsite-amrax" data-target="amrax" tabindex="-1">
+        <button type="button" class="suite-tab active" id="tab-amrax" role="tab" aria-selected="true" aria-controls="subsite-amrax" data-target="amrax">
           <span class="suite-tab-dot"></span>
           <span class="suite-tab-name">AMRAX</span>
           <span class="suite-tab-ver">v2.0</span>
         </button>
-        <button type="button" class="suite-tab active" id="tab-breakout" role="tab" aria-selected="true" aria-controls="subsite-breakout" data-target="breakout">
+        <button type="button" class="suite-tab down" id="tab-breakout" role="tab" aria-selected="false" aria-controls="subsite-breakout" data-target="breakout" tabindex="-1" disabled aria-disabled="true">
           <span class="suite-tab-dot"></span>
           <span class="suite-tab-name">BREAKOUT EA</span>
           <span class="suite-tab-ver">v1.0</span>
           <span class="suite-tab-new">New</span>
+          <span class="suite-tab-down-note">Down for some reasons</span>
         </button>
       </div>
 
-      <a class="suite-live" id="suiteLiveLink" href="#bk-live-monitoring">
+      <a class="suite-live" id="suiteLiveLink" href="#live-monitoring">
         <span class="live-pulse-green"></span>
         <span class="suite-live-text">Live Accounts</span>
       </a>
@@ -3298,7 +3315,7 @@
   <!-- ============================================
        SUB-SITE 1: AMRAX v2.0
   ============================================ -->
-  <div class="subsite" id="subsite-amrax" data-site="amrax" role="tabpanel" aria-labelledby="tab-amrax" aria-hidden="true">
+  <div class="subsite is-active" id="subsite-amrax" data-site="amrax" role="tabpanel" aria-labelledby="tab-amrax">
 
   <!-- ============================================
        SECTION 1: NAVBAR
@@ -3619,7 +3636,7 @@
       <div class="monitoring-heading">
         <p class="section-label reveal" style="text-align:center;">Real-Time Verification</p>
         <h2 class="section-title reveal delay-100" style="text-align:center;">Monitor <span class="text-gold-gradient">Live Accounts</span></h2>
-        <p class="section-desc reveal delay-200" style="text-align:center;">Demo accounts running AMRAX in different risk modes. Login with the investor password in MT5 to watch each one live.</p>
+        <p class="section-desc reveal delay-200" style="text-align:center;">Demo accounts and the verified real investor accounts. Login with the investor (read-only) password in MT5 to watch each one live.</p>
 
         
       </div>
@@ -3808,6 +3825,119 @@
           <button class="view-setfile-btn" onclick="openSetFilePopup('high')">
             View set file
           </button>
+
+        </div>
+
+      </div>
+
+      <!-- Real Investor Accounts Divider -->
+      <div class="investor-accounts-head reveal delay-300" style="margin-top:34px;">
+        <span class="investor-line"></span>
+        <span class="investor-label">Real Investor Accounts</span>
+        <span class="investor-line"></span>
+      </div>
+
+      <!-- Real Investor Accounts Grid -->
+      <div class="monitoring-grid">
+
+        <!-- Investor Account 1 -->
+        <div class="monitor-card reveal delay-100">
+
+          <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 01</span>
+            <span class="set-file-tag green">AMRAX v2.0</span>
+            <span class="running-time" data-start="2026-10-20" style="font-size:0.62rem;color:var(--profit);font-family:'DM Mono',monospace;letter-spacing:0.05em;"></span>
+          </div>
+
+          <h3 class="monitor-card-title">$180 Account</h3>
+          <div class="status-badge">● CONNECTED</div>
+
+          <div class="terminal">
+            <div class="terminal-row">
+              <span class="terminal-label">Balance</span>
+              <span class="terminal-value">18,200 USC <span style="color:var(--text-muted);font-weight:400;">($180)</span></span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Server</span>
+              <span class="terminal-value" id="serverA1">Exness-MT5Real34</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Login</span>
+              <span class="terminal-value" id="loginA1">253724199</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Investor Password</span>
+              <span class="terminal-value" id="passA1">100$Amraxv2</span>
+            </div>
+          </div>
+
+          <!-- Live MT5 sync -->
+          <div class="live-sync offline" data-login="253724199">
+            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+            <div class="live-sync-grid">
+              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
+            </div>
+          </div>
+
+          <button class="copy-creds-btn" onclick="copyCredentials('serverA1','loginA1','passA1')">
+            Copy MT5 Credentials
+          </button>
+          <p class="real-account-note" style="margin-top:12px;">Investor (read-only) password</p>
+
+        </div>
+
+        <!-- Investor Account 2 -->
+        <div class="monitor-card reveal delay-200">
+
+          <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 02</span>
+            <span class="set-file-tag gold">BREAKOUT EA v1.0</span>
+          </div>
+
+          <h3 class="monitor-card-title">$20 Account</h3>
+          <div class="status-badge">● CONNECTED</div>
+
+          <div class="terminal">
+            <div class="terminal-row">
+              <span class="terminal-label">Balance</span>
+              <span class="terminal-value">2,000 USC <span style="color:var(--text-muted);font-weight:400;">($20)</span></span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Server</span>
+              <span class="terminal-value" id="serverA2">Exness-MT5Real50</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Login</span>
+              <span class="terminal-value" id="loginA2">458133346</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Investor Password</span>
+              <span class="terminal-value" id="passA2">20$BreakoutEA</span>
+            </div>
+          </div>
+
+          <!-- Live MT5 sync -->
+          <div class="live-sync offline" data-login="458133346">
+            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+            <div class="live-sync-grid">
+              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
+            </div>
+          </div>
+
+          <button class="copy-creds-btn" onclick="copyCredentials('serverA2','loginA2','passA2')">
+            Copy MT5 Credentials
+          </button>
+          <p class="real-account-note" style="margin-top:12px;">Investor (read-only) password</p>
 
         </div>
 
@@ -4302,7 +4432,7 @@
   <!-- ============================================================
        SUB-SITE 2: BREAKOUT EA v1.0
   ============================================================ -->
-  <div class="subsite is-active" id="subsite-breakout" data-site="breakout" role="tabpanel" aria-labelledby="tab-breakout">
+  <div class="subsite" id="subsite-breakout" data-site="breakout" role="tabpanel" aria-labelledby="tab-breakout" aria-hidden="true">
 
     <!-- LAUNCH ANNOUNCEMENT (Breakout only) -->
     <div class="bk-announce" role="region" aria-label="Launch announcement">
@@ -5856,7 +5986,7 @@ ShowPanel=true`
         breakout: { name: 'BREAKOUT EA', ver: 'v1.0', live: '#bk-live-monitoring' }
       };
       var scrollPos = { amrax: 0, breakout: 0 };
-      var current = 'breakout';
+      var current = 'amrax';
       var busy = false;
 
       function reducedMotion() {
@@ -5912,6 +6042,9 @@ ShowPanel=true`
 
       window.switchToSite = function (target, instant) {
         if (!subsites[target] || target === current || busy) return;
+        // a tab marked "down" (maintenance) can never be opened
+        var tabBtn = document.querySelector('.suite-tab[data-target="' + target + '"]');
+        if (tabBtn && (tabBtn.disabled || tabBtn.classList.contains('down'))) return;
         scrollPos[current] = window.scrollY;
 
         if (instant || reducedMotion() || !wipe) { applyState(target); return; }
@@ -5941,8 +6074,11 @@ ShowPanel=true`
       });
 
       // --- restore the last active tab (survives refresh) or a deep link from the URL hash ---
+      // a tab marked "down" (maintenance) is never restored or deep-linked
+      var breakoutTabEl = document.getElementById('tab-breakout');
+      var breakoutDown = !!(breakoutTabEl && (breakoutTabEl.disabled || breakoutTabEl.classList.contains('down')));
       var initHash = location.hash;
-      var deepBk = initHash === '#site-breakout' || initHash.indexOf('#bk-') === 0;
+      var deepBk = !breakoutDown && (initHash === '#site-breakout' || initHash.indexOf('#bk-') === 0);
       var deepAm = initHash === '#site-amrax';
       if (deepBk || deepAm) {
         var bkEl = initHash.indexOf('#bk-') === 0 ? document.querySelector(initHash) : null;
@@ -5954,6 +6090,7 @@ ShowPanel=true`
       } else {
         var savedTab = null;
         try { savedTab = localStorage.getItem('ea-suite-tab'); } catch (e) {}
+        if (savedTab === 'breakout' && breakoutDown) savedTab = 'amrax';
         if (savedTab === 'breakout' || savedTab === 'amrax') applyState(savedTab, true);
       }
 
@@ -5995,7 +6132,7 @@ ShowPanel=true`
   </script>
 
   <!-- Latest VPS bridge snapshot (shown when the live feed is unreachable) -->
-  <script>window.LIVE_STATS_FALLBACK = {"updated":"2026-12-11T17:30:05Z","source":"MT5 VPS bridge snapshot","accounts":{"253724199":{"server":"Exness-MT5Real34","currency":"USC","unit":"cents","balance":18225.2,"equity":18225.2,"day":{"profit":18,"trades":18,"wins":5,"losses":13},"month":{"profit":24.1,"trades":19,"wins":6,"losses":13},"total":{"profit":2427.2,"trades":1314,"wins":985,"losses":329}},"458133346":{"server":"Exness-MT5Real50","currency":"USC","unit":"cents","balance":2114.1,"equity":2114.1,"day":{"profit":-13.1,"trades":1,"wins":0,"losses":1},"month":{"profit":114.1,"trades":4,"wins":3,"losses":1},"total":{"profit":114.1,"trades":4,"wins":3,"losses":1}}}};</script>
+  <script>window.LIVE_STATS_FALLBACK = {"updated":"2026-12-15T18:00:05Z","source":"MT5 VPS bridge snapshot","accounts":{"253724199":{"server":"Exness-MT5Real34","currency":"USC","unit":"cents","balance":18551.9,"equity":18551.9,"day":{"profit":85.5,"trades":5,"wins":4,"losses":1},"month":{"profit":350.8,"trades":30,"wins":14,"losses":16},"total":{"profit":2753.9,"trades":1325,"wins":993,"losses":332}},"458133346":{"server":"Exness-MT5Real50","currency":"USC","unit":"cents","balance":2103,"equity":2103,"day":{"profit":0,"trades":0,"wins":0,"losses":0},"month":{"profit":103,"trades":6,"wins":3,"losses":3},"total":{"profit":103,"trades":6,"wins":3,"losses":3}}}};</script>
 
   <!-- ============================================
        LIVE MT5 STATS SYNC
