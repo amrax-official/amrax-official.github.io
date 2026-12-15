@@ -1146,6 +1146,49 @@
       box-shadow: 0 0 30px rgba(201,168,76,0.15), 0 0 60px rgba(201,168,76,0.06);
     }
 
+    /* --- Alpha Account (flagship highlight) --- */
+    .alpha-grid { grid-template-columns: 1fr; margin-bottom: 8px; }
+    .monitor-card.alpha-card {
+      position: relative; overflow: hidden;
+      padding: 36px 32px 30px;
+      border: 1px solid rgba(217,174,99,0.55);
+      background:
+        radial-gradient(circle at 92% 0%, rgba(43,227,155,0.10) 0%, transparent 42%),
+        radial-gradient(circle at 0% 100%, rgba(217,174,99,0.13) 0%, transparent 48%),
+        linear-gradient(135deg, rgba(26,24,19,0.97) 0%, rgba(11,11,13,0.98) 100%);
+      box-shadow: 0 0 38px rgba(217,174,99,0.14), inset 0 0 60px rgba(217,174,99,0.03);
+      animation: alphaGlow 5s ease-in-out infinite;
+    }
+    @keyframes alphaGlow {
+      0%, 100% { box-shadow: 0 0 26px rgba(217,174,99,0.10), inset 0 0 50px rgba(217,174,99,0.02); }
+      50%      { box-shadow: 0 0 52px rgba(217,174,99,0.22), inset 0 0 64px rgba(217,174,99,0.05); }
+    }
+    .monitor-card.alpha-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 0 56px rgba(217,174,99,0.24), 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .alpha-ribbon {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      padding: 5px 22px; border-radius: 0 0 10px 10px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, var(--gold-dim) 100%);
+      color: #0a0804; font-family: 'DM Mono', monospace; font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(217,174,99,0.3);
+    }
+    .alpha-chip {
+      font-family: 'DM Mono', monospace; font-size: 0.52rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #F2C875;
+      background: rgba(217,174,99,0.12); border: 1px solid rgba(217,174,99,0.4);
+      padding: 2px 8px; border-radius: 6px;
+    }
+    .monitor-card.alpha-card .monitor-card-title { font-size: 1.8rem; }
+    @media (max-width: 640px) {
+      .monitor-card.alpha-card { padding: 30px 20px 22px; }
+      .monitor-card.alpha-card .monitor-card-title { font-size: 1.4rem; }
+      .alpha-ribbon { font-size: 0.52rem; padding: 4px 14px; }
+    }
+
     /* --- Live Feed Indicator --- */
     .live-feed {
       display: flex; align-items: center; gap: 10px;
@@ -3630,25 +3673,79 @@
        Edit: account credentials, server names, login IDs
   ============================================ -->
   <section id="live-monitoring" class="section-pad">
-    <div class="monitoring-container">
+<div class="monitoring-container">
 
       <!-- Section Heading -->
       <div class="monitoring-heading">
-        <p class="section-label reveal" style="text-align:center;">Real-Time Verification</p>
+        <p class="section-label reveal" style="text-align:center;">Live Verification</p>
         <h2 class="section-title reveal delay-100" style="text-align:center;">Monitor <span class="text-gold-gradient">Live Accounts</span></h2>
-        <p class="section-desc reveal delay-200" style="text-align:center;">Demo accounts and the verified real investor accounts. Login with the investor (read-only) password in MT5 to watch each one live.</p>
+        <p class="section-desc reveal delay-200" style="text-align:center;">Live accounts running AMRAX in different risk modes. Login with the investor (read-only) password in MT5 to watch each one live.</p>
 
         
       </div>
 
-      <!-- Investor Accounts Divider -->
-      <div class="investor-accounts-head reveal delay-300">
+            <!-- Alpha Account -->
+      <div class="monitoring-grid alpha-grid">
+<!-- Investor Account 1 -->
+        <div class="monitor-card alpha-card reveal delay-100">
+          <div class="alpha-ribbon">★ Alpha Account</div>
+
+          <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 01</span>
+            <span class="set-file-tag green">AMRAX v2.0</span>
+            <span class="alpha-chip">Flagship</span>
+            <span class="running-time" data-start="2026-10-20" style="font-size:0.62rem;color:var(--profit);font-family:'DM Mono',monospace;letter-spacing:0.05em;"></span>
+          </div>
+
+          <h3 class="monitor-card-title">$180 Account</h3>
+          <div class="status-badge">● CONNECTED</div>
+
+          <div class="terminal">
+            <div class="terminal-row">
+              <span class="terminal-label">Balance</span>
+              <span class="terminal-value">18,200 USC <span style="color:var(--text-muted);font-weight:400;">($180)</span></span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Server</span>
+              <span class="terminal-value" id="serverA1">Exness-MT5Real34</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Login</span>
+              <span class="terminal-value" id="loginA1">253724199</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-label">Investor Password</span>
+              <span class="terminal-value" id="passA1">100$Amraxv2</span>
+            </div>
+          </div>
+
+          <!-- Live MT5 sync -->
+          <div class="live-sync offline" data-login="253724199">
+            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
+            <div class="live-sync-grid">
+              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
+              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
+              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
+              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
+              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
+              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
+            </div>
+          </div>
+
+          <button class="copy-creds-btn" onclick="copyCredentials('serverA1','loginA1','passA1')">
+            Copy MT5 Credentials
+          </button>
+          <p class="real-account-note" style="margin-top:12px;">Investor (read-only) password</p>
+
+        </div>
+      </div>
+
+      <div class="investor-accounts-head reveal delay-300" style="margin-top:40px;">
         <span class="investor-line"></span>
-        <span class="investor-label">Demo Accounts</span>
+        <span class="investor-label">Other Accounts</span>
         <span class="investor-line"></span>
       </div>
 
-      <!-- Live Account Cards Grid -->
       <div class="monitoring-grid">
 
         <!-- Investor Account 1 -->
@@ -3825,119 +3922,6 @@
           <button class="view-setfile-btn" onclick="openSetFilePopup('high')">
             View set file
           </button>
-
-        </div>
-
-      </div>
-
-      <!-- Real Investor Accounts Divider -->
-      <div class="investor-accounts-head reveal delay-300" style="margin-top:34px;">
-        <span class="investor-line"></span>
-        <span class="investor-label">Real Investor Accounts</span>
-        <span class="investor-line"></span>
-      </div>
-
-      <!-- Real Investor Accounts Grid -->
-      <div class="monitoring-grid">
-
-        <!-- Investor Account 1 -->
-        <div class="monitor-card reveal delay-100">
-
-          <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 01</span>
-            <span class="set-file-tag green">AMRAX v2.0</span>
-            <span class="running-time" data-start="2026-10-20" style="font-size:0.62rem;color:var(--profit);font-family:'DM Mono',monospace;letter-spacing:0.05em;"></span>
-          </div>
-
-          <h3 class="monitor-card-title">$180 Account</h3>
-          <div class="status-badge">● CONNECTED</div>
-
-          <div class="terminal">
-            <div class="terminal-row">
-              <span class="terminal-label">Balance</span>
-              <span class="terminal-value">18,200 USC <span style="color:var(--text-muted);font-weight:400;">($180)</span></span>
-            </div>
-            <div class="terminal-row">
-              <span class="terminal-label">Server</span>
-              <span class="terminal-value" id="serverA1">Exness-MT5Real34</span>
-            </div>
-            <div class="terminal-row">
-              <span class="terminal-label">Login</span>
-              <span class="terminal-value" id="loginA1">253724199</span>
-            </div>
-            <div class="terminal-row">
-              <span class="terminal-label">Investor Password</span>
-              <span class="terminal-value" id="passA1">100$Amraxv2</span>
-            </div>
-          </div>
-
-          <!-- Live MT5 sync -->
-          <div class="live-sync offline" data-login="253724199">
-            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-            <div class="live-sync-grid">
-              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-            </div>
-          </div>
-
-          <button class="copy-creds-btn" onclick="copyCredentials('serverA1','loginA1','passA1')">
-            Copy MT5 Credentials
-          </button>
-          <p class="real-account-note" style="margin-top:12px;">Investor (read-only) password</p>
-
-        </div>
-
-        <!-- Investor Account 2 -->
-        <div class="monitor-card reveal delay-200">
-
-          <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 02</span>
-            <span class="set-file-tag gold">BREAKOUT EA v1.0</span>
-          </div>
-
-          <h3 class="monitor-card-title">$20 Account</h3>
-          <div class="status-badge">● CONNECTED</div>
-
-          <div class="terminal">
-            <div class="terminal-row">
-              <span class="terminal-label">Balance</span>
-              <span class="terminal-value">2,000 USC <span style="color:var(--text-muted);font-weight:400;">($20)</span></span>
-            </div>
-            <div class="terminal-row">
-              <span class="terminal-label">Server</span>
-              <span class="terminal-value" id="serverA2">Exness-MT5Real50</span>
-            </div>
-            <div class="terminal-row">
-              <span class="terminal-label">Login</span>
-              <span class="terminal-value" id="loginA2">458133346</span>
-            </div>
-            <div class="terminal-row">
-              <span class="terminal-label">Investor Password</span>
-              <span class="terminal-value" id="passA2">20$BreakoutEA</span>
-            </div>
-          </div>
-
-          <!-- Live MT5 sync -->
-          <div class="live-sync offline" data-login="458133346">
-            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-            <div class="live-sync-grid">
-              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-            </div>
-          </div>
-
-          <button class="copy-creds-btn" onclick="copyCredentials('serverA2','loginA2','passA2')">
-            Copy MT5 Credentials
-          </button>
-          <p class="real-account-note" style="margin-top:12px;">Investor (read-only) password</p>
 
         </div>
 
