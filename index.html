@@ -1157,12 +1157,12 @@
         radial-gradient(circle at 0% 100%, rgba(217,174,99,0.13) 0%, transparent 48%),
         linear-gradient(135deg, rgba(26,24,19,0.97) 0%, rgba(11,11,13,0.98) 100%);
       box-shadow: 0 0 38px rgba(217,174,99,0.14), inset 0 0 60px rgba(217,174,99,0.03);
-      animation: alphaGlow 5s ease-in-out infinite;
+      /* performance: no glass blur, no perpetual repaint */
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      animation: none;
     }
-    @keyframes alphaGlow {
-      0%, 100% { box-shadow: 0 0 26px rgba(217,174,99,0.10), inset 0 0 50px rgba(217,174,99,0.02); }
-      50%      { box-shadow: 0 0 52px rgba(217,174,99,0.22), inset 0 0 64px rgba(217,174,99,0.05); }
-    }
+    /* the whole live accounts area: drop the glass blur + idle animations */
+    #live-monitoring .monitor-card { -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; }
     .monitor-card.alpha-card:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
@@ -3693,17 +3693,16 @@
           <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
             <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 01</span>
             <span class="set-file-tag green">AMRAX v2.0</span>
-            <span class="alpha-chip">Flagship</span>
             <span class="running-time" data-start="2026-10-20" style="font-size:0.62rem;color:var(--profit);font-family:'DM Mono',monospace;letter-spacing:0.05em;"></span>
           </div>
 
-          <h3 class="monitor-card-title">$180 Account</h3>
+          <h3 class="monitor-card-title">Starting Balance 175$</h3>
           <div class="status-badge">● CONNECTED</div>
 
           <div class="terminal">
             <div class="terminal-row">
               <span class="terminal-label">Balance</span>
-              <span class="terminal-value">18,200 USC <span style="color:var(--text-muted);font-weight:400;">($180)</span></span>
+              <span class="terminal-value">17500 USC <span style="color:var(--text-muted);font-weight:400;">($175)</span></span>
             </div>
             <div class="terminal-row">
               <span class="terminal-label">Server</span>
@@ -3719,18 +3718,6 @@
             </div>
           </div>
 
-          <!-- Live MT5 sync -->
-          <div class="live-sync offline" data-login="253724199">
-            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-            <div class="live-sync-grid">
-              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-            </div>
-          </div>
 
           <button class="copy-creds-btn" onclick="copyCredentials('serverA1','loginA1','passA1')">
             Copy MT5 Credentials
@@ -3784,18 +3771,6 @@
             </div>
           </div>
 
-          <!-- Live MT5 sync -->
-          <div class="live-sync offline" data-login="26003520">
-            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-            <div class="live-sync-grid">
-              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-            </div>
-          </div>
 
           <!-- Copy Button -->
           <button class="copy-creds-btn" onclick="copyCredentials('server1','login1','pass1')">
@@ -3843,18 +3818,6 @@
             </div>
           </div>
 
-          <!-- Live MT5 sync -->
-          <div class="live-sync offline" data-login="474981079">
-            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-            <div class="live-sync-grid">
-              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-            </div>
-          </div>
 
           <!-- Copy Button -->
           <button class="copy-creds-btn" onclick="copyCredentials('server2','login2','pass2')">
@@ -3902,18 +3865,6 @@
             </div>
           </div>
 
-          <!-- Live MT5 sync -->
-          <div class="live-sync offline" data-login="472894849">
-            <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-            <div class="live-sync-grid">
-              <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-              <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-              <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-              <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-              <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-              <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-            </div>
-          </div>
 
           <!-- Copy Button -->
           <button class="copy-creds-btn" onclick="copyCredentials('server4','login4','pass4')">
@@ -4793,18 +4744,6 @@
               <div class="bk-terminal-row"><span class="bk-terminal-label">Login</span><span class="bk-terminal-val" id="bkLogin1">253724199</span></div>
               <div class="bk-terminal-row"><span class="bk-terminal-label">Investor Password</span><span class="bk-terminal-val" id="bkPass1">100$Amraxv2</span></div>
             </div>
-            <!-- Live MT5 sync -->
-            <div class="live-sync offline" data-login="253724199">
-              <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-              <div class="live-sync-grid">
-                <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-                <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-                <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-                <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-                <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-                <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-              </div>
-            </div>
             <button class="bk-copy-btn" onclick="copyCredentials('bkServer1','bkLogin1','bkPass1')">Copy MT5 Credentials</button>
             <p class="bk-monitor-note">Investor (read-only) access · live account</p>
           </article>
@@ -4820,18 +4759,6 @@
               <div class="bk-terminal-row"><span class="bk-terminal-label">Server</span><span class="bk-terminal-val" id="bkServer2">Exness-MT5Real50</span></div>
               <div class="bk-terminal-row"><span class="bk-terminal-label">Login</span><span class="bk-terminal-val" id="bkLogin2">458133346</span></div>
               <div class="bk-terminal-row"><span class="bk-terminal-label">Investor Password</span><span class="bk-terminal-val" id="bkPass2">20$BreakoutEA</span></div>
-            </div>
-            <!-- Live MT5 sync -->
-            <div class="live-sync offline" data-login="458133346">
-              <div class="live-sync-head"><span><span class="live-sync-dot"></span>Live MT5 Feed</span><em data-sync-time>awaiting feed</em></div>
-              <div class="live-sync-grid">
-                <div class="ls-cell"><span>Today</span><b data-field="day.profit">--</b></div>
-                <div class="ls-cell"><span>Total trades</span><b data-field="total.trades">--</b></div>
-                <div class="ls-cell"><span>Total wins</span><b class="up" data-field="total.wins">--</b></div>
-                <div class="ls-cell"><span>Total losses</span><b class="down" data-field="total.losses">--</b></div>
-                <div class="ls-cell"><span>This month</span><b data-field="month.profit">--</b></div>
-                <div class="ls-cell"><span>Total ROI</span><b data-field="total.profit">--</b></div>
-              </div>
             </div>
             <button class="bk-copy-btn" onclick="copyCredentials('bkServer2','bkLogin2','bkPass2')">Copy MT5 Credentials</button>
             <p class="bk-monitor-note">Investor (read-only) access · live account</p>
@@ -6112,156 +6039,6 @@ ShowPanel=true`
           if (e.key === 'Escape') bkMenu.classList.remove('open');
         });
       }
-    })();
-  </script>
-
-  <!-- Latest VPS bridge snapshot (shown when the live feed is unreachable) -->
-  <script>window.LIVE_STATS_FALLBACK = {"updated":"2026-12-15T18:00:05Z","source":"MT5 VPS bridge snapshot","accounts":{"253724199":{"server":"Exness-MT5Real34","currency":"USC","unit":"cents","balance":18551.9,"equity":18551.9,"day":{"profit":85.5,"trades":5,"wins":4,"losses":1},"month":{"profit":350.8,"trades":30,"wins":14,"losses":16},"total":{"profit":2753.9,"trades":1325,"wins":993,"losses":332}},"458133346":{"server":"Exness-MT5Real50","currency":"USC","unit":"cents","balance":2103,"equity":2103,"day":{"profit":0,"trades":0,"wins":0,"losses":0},"month":{"profit":103,"trades":6,"wins":3,"losses":3},"total":{"profit":103,"trades":6,"wins":3,"losses":3}}}};</script>
-
-  <!-- ============================================
-       LIVE MT5 STATS SYNC
-       Reads live-stats.json written by the MT5 bridge
-       (see mt5-bridge/README.md) and fills every card.
-  ============================================ -->
-  <script>
-    (function () {
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.live-sync'));
-      if (!cards.length) return;
-
-      function getPath(obj, path) {
-        return path.split('.').reduce(function (acc, key) {
-          return (acc && acc[key] !== undefined) ? acc[key] : undefined;
-        }, obj);
-      }
-
-      function fmtNum(v) {
-        return Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-
-      function fmtMoney(v, unit) {
-        if (v === undefined || v === null || isNaN(Number(v))) return '--';
-        var n = Number(v);
-        if (unit === 'cents') n = n / 100;
-        return (n > 0 ? '+' : '') + fmtNum(n);
-      }
-
-      function timeAgo(iso) {
-        if (!iso) return 'updated';
-        var then = new Date(iso).getTime();
-        if (isNaN(then)) return 'updated';
-        var mins = Math.max(0, Math.round((Date.now() - then) / 60000));
-        if (mins < 1) return 'just now';
-        if (mins < 60) return mins + 'm ago';
-        var hrs = Math.round(mins / 60);
-        if (hrs < 24) return hrs + 'h ago';
-        return Math.round(hrs / 24) + 'd ago';
-      }
-
-      function fmtPct(v, balance) {
-        if (v === undefined || v === null || isNaN(Number(v))) return '--';
-        var bal = Number(balance);
-        if (!bal || bal <= 0) return '--';
-        var pct = Number(v) / bal * 100;
-        return (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
-      }
-
-      function setCard(card, acc, updated) {
-        card.classList.remove('offline');
-        card.classList.add('online');
-        ['day.profit', 'month.profit', 'total.profit'].forEach(function (f) {
-          var el = card.querySelector('[data-field="' + f + '"]');
-          if (!el) return;
-          var txt = fmtPct(getPath(acc, f), acc.balance);
-          el.textContent = txt;
-          el.className = (txt.charAt(0) === '+') ? 'up' : (txt.charAt(0) === '-' ? 'down' : '');
-        });
-        ['total.trades', 'total.wins', 'total.losses'].forEach(function (f) {
-          var el = card.querySelector('[data-field="' + f + '"]');
-          var v = getPath(acc, f);
-          if (el) el.textContent = (v === undefined || v === null) ? '--' : v;
-        });
-        var t = card.querySelector('[data-sync-time]');
-        if (t) t.textContent = timeAgo(updated);
-      }
-
-      function markOffline(card) {
-        card.classList.add('offline');
-        card.classList.remove('online');
-        var t = card.querySelector('[data-sync-time]');
-        if (t) t.textContent = 'awaiting feed';
-      }
-
-      var timer = null;
-      var failures = 0;
-      var fallback = window.LIVE_STATS_FALLBACK || null;
-
-      function schedule(ms) {
-        clearTimeout(timer);
-        timer = setTimeout(load, ms);
-      }
-
-      // last known snapshot (baked in from the VPS bridge output) shown
-      // whenever the live feed is not reachable
-      function applyFallback() {
-        cards.forEach(function (card) {
-          var login = card.getAttribute('data-login');
-          var acc = fallback && fallback.accounts && fallback.accounts[login];
-          if (acc && !acc.error) {
-            setCard(card, acc, fallback.updated);
-            card.classList.add('snapshot');
-            var t = card.querySelector('[data-sync-time]');
-            if (t) t.textContent = 'snapshot · ' + timeAgo(fallback.updated);
-          } else {
-            markOffline(card);
-          }
-        });
-      }
-
-      var missing = {};
-
-      function fetchJson(name) {
-        return fetch(name + '?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
-      }
-
-      function perAccount(card, login, base) {
-        var accounts = (base && base.accounts) || {};
-        if (accounts[login]) return Promise.resolve({ card: card, acc: accounts[login], updated: base.updated });
-        // remember missing files so we don't spam 404s every 30s
-        if (missing[login] && Date.now() - missing[login] < 300000) return Promise.resolve({ card: card, acc: null });
-        return fetchJson('live-stats-' + login + '.json').then(function (d) {
-          delete missing[login];
-          return { card: card, acc: d && d.accounts && d.accounts[login], updated: d && d.updated };
-        }, function () {
-          missing[login] = Date.now();
-          return { card: card, acc: null };
-        });
-      }
-
-      function load() {
-        // only real web deployments can serve the stats files
-        if (!/^https?:$/.test(location.protocol)) { applyFallback(); return; }
-
-        fetchJson('live-stats.json').then(function (d) { return d; }, function () { return null; })
-          .then(function (base) {
-            return Promise.all(cards.map(function (card) {
-              return perAccount(card, card.getAttribute('data-login'), base);
-            }));
-          })
-          .then(function (results) {
-            var any = false;
-            results.forEach(function (r) {
-              if (r.acc && !r.acc.error) { r.card.classList.remove('snapshot'); setCard(r.card, r.acc, r.updated); any = true; }
-              else markOffline(r.card);
-            });
-            failures = any ? 0 : failures + 1;
-            if (!any && fallback) applyFallback();
-            // back off quietly when the feed is not deployed
-            schedule(any ? 30000 : (failures > 2 ? 300000 : 30000));
-          });
-      }
-
-      load();
     })();
   </script>
 
