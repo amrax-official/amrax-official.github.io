@@ -1183,10 +1183,51 @@
       padding: 2px 8px; border-radius: 6px;
     }
     .monitor-card.alpha-card .monitor-card-title { font-size: 1.8rem; }
+    .alpha-meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+    .alpha-meta-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.01em; text-transform: none;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .alpha-meta-tag.min { color: #D9F7EA; background: rgba(43,227,155,0.10); border: 1px solid rgba(43,227,155,0.30); }
+    .alpha-meta-tag.rec { color: #F6E6C8; background: rgba(217,174,99,0.12); border: 1px solid rgba(217,174,99,0.36); }
+    .alpha-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; margin: 4px 0 18px;
+    }
+    .alpha-stat {
+      padding: 14px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(217,174,99,0.16);
+      min-width: 0;
+    }
+    .alpha-stat-label {
+      display: block; margin-bottom: 8px;
+      font-family: 'DM Mono', monospace; font-size: 0.56rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .alpha-stat-value {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;
+      line-height: 1.1; color: #F4F4F5; letter-spacing: -0.01em;
+    }
+    .alpha-stat-value.up { color: var(--profit); }
+    .alpha-stat-value.down { color: #FFB08A; }
+    .alpha-stat-note {
+      display: block; margin-top: 6px;
+      font-size: 0.68rem; color: var(--text-muted); line-height: 1.45;
+    }
+    @media (max-width: 900px) { .alpha-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       .monitor-card.alpha-card { padding: 30px 20px 22px; }
       .monitor-card.alpha-card .monitor-card-title { font-size: 1.4rem; }
       .alpha-ribbon { font-size: 0.52rem; padding: 4px 14px; }
+      .alpha-stat { padding: 12px 10px; }
+      .alpha-stat-value { font-size: 1.1rem; }
+      .alpha-meta-tag { font-size: 0.5rem; }
     }
 
     /* --- Live Feed Indicator --- */
@@ -1945,97 +1986,92 @@
        ANNOUNCEMENT BAR (SECTION 0)
        Full width, responsive desktop + mobile
     ============================================ */
-    /* === Redesigned announcement bar (v2) === */
-    .announce-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-      height: 56px;
+    /* === AMRAX announcement bar (main) === */
+    .amx-announce {
+      position: fixed; top: 56px; left: 0; right: 0; z-index: 49;
+      height: 44px;
       display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(90deg, #0e0e10 0%, #171109 50%, #0e0e10 100%);
-      border-bottom: 1px solid rgba(217,174,99,0.5);
-      color: #f3e6c6;
+      background: linear-gradient(90deg, #0A0A0C 0%, #14110A 28%, #17130C 50%, #14110A 72%, #0A0A0C 100%);
+      border-bottom: 1px solid rgba(217,174,99,0.28);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
       overflow: hidden;
-      contain: paint;
       font-family: 'Space Grotesk', sans-serif;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
-    /* animated gold bottom line */
-    .announce-bar::after {
+    /* soft gold sweep line (cheap transform animation) */
+    .amx-announce::after {
       content: "";
-      position: absolute; left: 0; bottom: 0; height: 2px; width: 40%;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--profit), transparent);
-      animation: announceLine 3.5s ease-in-out infinite;
+      position: absolute; left: -30%; bottom: 0; height: 1px; width: 30%;
+      background: linear-gradient(90deg, transparent, rgba(217,174,99,0.0), var(--gold), rgba(43,227,155,0.6), transparent);
+      animation: amxAnnSweep 5.5s linear infinite;
+      opacity: 0.9;
     }
-    @keyframes announceLine {
-      0% { left: -40%; }
-      100% { left: 100%; }
-    }
-    .announce-inner {
+    @keyframes amxAnnSweep { 0% { transform: translateX(0); } 100% { transform: translateX(530%); } }
+    .amx-announce-inner {
       width: 100%; max-width: 1200px;
       margin: 0 auto; padding: 0 20px;
-      display: flex; align-items: center; justify-content: center; gap: 18px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      min-width: 0;
     }
-    .announce-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(43,227,155,0.14);
-      border: 1px solid rgba(43,227,155,0.45);
-      color: var(--profit);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .announce-pill .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--profit);
-      box-shadow: 0 0 10px var(--profit);
-      animation: announceDotPulse 1.4s ease-in-out infinite;
-    }
-    @keyframes announceDotPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.6); }
-    }
-    .announce-text {
-      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.02em;
-      color: #f3e6c6;
-      white-space: nowrap;
-      text-decoration: none;
-    }
-    .announce-text:hover { color: #fff; }
-    .announce-text .g {
-      color: var(--profit); font-weight: 800;
-      text-shadow: 0 0 10px rgba(43,227,155,0.5);
-    }
-    .announce-text .a {
-      color: #FFD87A; font-weight: 800;
-      text-shadow: 0 0 10px rgba(255,216,122,0.45);
-    }
-    .announce-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 14px; border-radius: 10px;
-      background: transparent;
-      border: 1px solid rgba(217,174,99,0.6);
+    .amx-ann-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(217,174,99,0.10);
+      border: 1px solid rgba(217,174,99,0.38);
       color: var(--gold-light);
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      transition: all 0.2s;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .amx-ann-pill .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--profit);
+      box-shadow: 0 0 0 3px rgba(43,227,155,0.12);
+    }
+    .amx-ann-text {
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em;
+      color: #F2EEE6;
       white-space: nowrap;
+      min-width: 0; overflow: hidden; text-overflow: ellipsis;
     }
-    .announce-btn:hover {
-      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, var(--gold-dim) 100%);
-      color: #0a0804;
-      border-color: transparent;
-      box-shadow: 0 0 18px rgba(217,174,99,0.4);
+    .amx-ann-text .gold { color: var(--gold-light); }
+    .amx-ann-text .dim { color: #B9B2A3; font-weight: 500; }
+    .amx-ann-sep {
+      width: 4px; height: 4px; border-radius: 50%; background: rgba(217,174,99,0.55); flex-shrink: 0;
     }
-    @media (max-width: 640px) {
-      .announce-bar { height: auto; min-height: 52px; padding: 8px 0; }
-      .announce-inner { flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
-      .announce-text { font-size: 0.85rem; white-space: normal; text-align: center; }
-      .announce-pill { font-size: 0.6rem; padding: 3px 8px; }
-      .announce-btn { display: none; }
+    .amx-ann-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(217,174,99,0.35);
+      color: var(--gold);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
     }
-    @media (max-width: 479px) {
-      .announce-pill { display: none; }
-      .announce-text { font-size: 0.8rem; }
+    .amx-ann-cta:hover { background: rgba(217,174,99,0.12); border-color: var(--gold); color: var(--gold-light); }
+    .amx-ann-cta svg { transition: transform 0.25s; }
+    .amx-ann-cta:hover svg { transform: translateX(3px); }
+    /* push AMRAX nav below the announcement bar */
+    #subsite-amrax nav { top: 110px; }
+    #subsite-amrax .mobile-menu { top: 112px; }
+    @media (max-width: 860px) {
+      .amx-ann-cta { display: none; }
+    }
+    @media (max-width: 680px) {
+      .amx-announce { height: 40px; }
+      .amx-announce-inner { gap: 10px; padding: 0 14px; }
+      .amx-ann-text { font-size: 0.78rem; }
+      .amx-ann-pill { font-size: 0.52rem; padding: 3px 8px; gap: 6px; }
+      #subsite-amrax nav { top: 106px; }
+      #subsite-amrax .mobile-menu { top: 106px; }
+    }
+    @media (max-width: 480px) {
+      .amx-ann-pill { display: none; }
+      .amx-ann-sep { display: none; }
+      .amx-ann-text { font-size: 0.76rem; text-align: center; white-space: normal; line-height: 1.25; }
+      .amx-announce { height: auto; min-height: 38px; padding: 7px 0; }
+      #subsite-amrax nav { top: 104px; }
+      #subsite-amrax .mobile-menu { top: 104px; }
     }
     .announce-ticker {
       flex: 1; min-width: 0;
@@ -3360,6 +3396,21 @@
   ============================================ -->
   <div class="subsite is-active" id="subsite-amrax" data-site="amrax" role="tabpanel" aria-labelledby="tab-amrax">
 
+  <!-- AMRAX ANNOUNCEMENT -->
+  <div class="amx-announce" role="region" aria-label="AMRAX announcement">
+    <div class="amx-announce-inner">
+      <span class="amx-ann-pill"><span class="dot" aria-hidden="true"></span>Controlled Drawdown</span>
+      <span class="amx-ann-sep" aria-hidden="true"></span>
+      <p class="amx-ann-text"><span class="gold">Grid Trading,</span> Without the Blow-Up.</p>
+      <span class="amx-ann-sep" aria-hidden="true"></span>
+      <a class="amx-ann-cta" href="#live-monitoring">
+        See Alpha Account
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+
+
   <!-- ============================================
        SECTION 1: NAVBAR
        Edit: nav links, CTA link
@@ -3451,12 +3502,6 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
-
-        <button type="button" class="suite-cross-link reveal delay-500" onclick="switchToSite('breakout')">
-          <span class="suite-cross-new">NEW</span>
-          Breakout EA <b>v1.0</b> is live
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </button>
       </div>
 
       <!-- RIGHT: Founder Image -->
@@ -3691,18 +3736,44 @@
           <div class="alpha-ribbon">★ Alpha Account</div>
 
           <div class="live-feed" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>ACCOUNT 01</span>
-            <span class="set-file-tag green">AMRAX v2.0</span>
-            <span class="running-time" data-start="2026-10-20" style="font-size:0.62rem;color:var(--profit);font-family:'DM Mono',monospace;letter-spacing:0.05em;"></span>
+            <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span>Main Account</span>
+            <span class="running-time" data-start="2026-10-20" style="font-size:0.72rem;color:var(--profit);font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:0.01em;"></span>
           </div>
 
-          <h3 class="monitor-card-title">Starting Balance 175$</h3>
+          <h3 class="monitor-card-title">Starting Balance $150</h3>
+          <div class="alpha-meta-tags">
+            <span class="alpha-meta-tag min">Minimum capital of this set file</span>
+            <span class="alpha-meta-tag rec">Recommended $1000</span>
+          </div>
           <div class="status-badge">● CONNECTED</div>
+
+          <div class="alpha-stats">
+            <div class="alpha-stat">
+              <span class="alpha-stat-label">Gain</span>
+              <span class="alpha-stat-value up">+24.84%</span>
+              <span class="alpha-stat-note">on $150 account</span>
+            </div>
+            <div class="alpha-stat">
+              <span class="alpha-stat-label">Max Drawdown</span>
+              <span class="alpha-stat-value down">39.22%</span>
+              <span class="alpha-stat-note">$350 gold move survived</span>
+            </div>
+            <div class="alpha-stat">
+              <span class="alpha-stat-label">Running</span>
+              <span class="alpha-stat-value">2+ Months</span>
+              <span class="alpha-stat-note">live account</span>
+            </div>
+            <div class="alpha-stat">
+              <span class="alpha-stat-label">Avg / Month</span>
+              <span class="alpha-stat-value up">~12%</span>
+              <span class="alpha-stat-note">per month</span>
+            </div>
+          </div>
 
           <div class="terminal">
             <div class="terminal-row">
               <span class="terminal-label">Balance</span>
-              <span class="terminal-value">17500 USC <span style="color:var(--text-muted);font-weight:400;">($175)</span></span>
+              <span class="terminal-value">15000 USC <span style="color:var(--text-muted);font-weight:400;">($150)</span></span>
             </div>
             <div class="terminal-row">
               <span class="terminal-label">Server</span>
@@ -3721,6 +3792,9 @@
 
           <button class="copy-creds-btn" onclick="copyCredentials('serverA1','loginA1','passA1')">
             Copy MT5 Credentials
+          </button>
+          <button class="view-setfile-btn" onclick="openSetFilePopup('alpha')">
+            View set file
           </button>
           <p class="real-account-note" style="margin-top:12px;">Investor (read-only) password</p>
 
@@ -5193,6 +5267,123 @@ Preset_Select=0||0||1||10||N
 
     // --- Set File Modal Data ---
     const SETFILE_DATA = {
+      alpha: {
+        name: 'Fixed 0.01 - 6% DD',
+        file: 'amrax-v2-fixed-001-1-2pct-roi-6pct-dd.set',
+        risk: 'Alpha Account (Low Risk)',
+        lotMode: 'Fixed',
+        lotSize: '0.01',
+        roi: '1-2% / month',
+        maxDD: '6%',
+        avgDD: '2-3%',
+        period: '1 year',
+        minCap: '$150 (Recommended $1000)',
+        note: 'The exact set file used on the Alpha Account. Starting/minimum capital for this set file is $150. Recommended capital is $1000 for safer breathing room (this setup survived a $350 gold move with 39.22% max drawdown on the live account).',
+        settings: `; AMRAX v2.0 input parameters (Alpha / Fixed 0.01 - 6% DD)
+InpLicenseKey=
+; PP  Lot Sizing  PP
+FixedLot=0.01
+LotMode=3
+SeqStartLot=0.01
+SeqStepAdd=0.01
+SeqRepeatCount=3
+MinLotSize=0.01
+MaxLotSize=10.0
+; PP  Risk-Based Lot Size  PP
+RiskPercent_Normal=0.05
+RiskPercent_Tight=0.05
+DD_LowThreshold=1.0
+DD_HighThreshold=2.0
+FixedMinLot=0.01
+; PP  Stop Loss & Take Profit  PP
+DD_CutLoss_Enable=false
+DD_CutLoss_Pct=0.0
+MaxDailyLoss_Pct=0.0
+DD_ResetMode=1
+ProfitUSD_Enable=false
+ProfitTarget_USD=200.0
+ProfitPct_Enable=false
+ProfitTarget_Pct=5.0
+ExitWatchGraceSec=3
+; PP  HMC (Trend Freeze & Hedge)  PP
+HMC_Enable=false
+HMC_Timeframe=15
+HMC_ADXPeriod=25
+HMC_ADXLevel=25.0
+HMC_ADX_ExitDelayMin=5
+HMC_LotMultiplier=1.0
+HMC_GridOnReverse=true
+HMC_MultiTrade=false
+HMC_CounterLot=0.01
+PUREGRID_Enable=false
+; PP  PCL (Close Losers & Re-enter)  PP
+PCL_Enable=false
+PCL_BalanceStep=500.0
+PCL_BudgetPercent=80.0
+; PP  Grid Distance  PP
+Grid_Mode=1
+Grid_ManualDistance=200
+Grid_ATR_Period=14
+Grid_ATR_Multiplier=2.0
+Grid_MinDistance=200
+Grid_MaxDistance=1000000000
+; PP  ATR Grid Auto-Adjust by DD  PP
+DD_LowForATR=0.0
+ATR_Medium=0.0
+DD_HighForATR=0.0
+ATR_High=0.0
+; PP  Grid Expand Over Time  PP
+PGS_Enable=true
+PGS_IncreasePts=300
+PGS_EveryNTrades=1
+; PP  Grid Pause & Cooldown  PP
+DynGrid_Enable=false
+DynGrid_MaxTrades=5
+DynGrid_CooldownPts=10000
+; PP  Take Profit  PP
+TP_Mode=0
+TP_ATR_Period=14
+TP_ATR_Multiplier=1.0
+MaxTradesPerSide=800000
+BasketProfitPts=200
+; PP  First Trade Trend Filter (EMA)  PP
+TrendEMA_Enable=true
+TrendEMA_TF=16385
+TrendEMA_Period=200
+; PP  Both Sides Grid  PP
+Dual_Enable=false
+Dual_OpenAfter=3
+Dual_SoloTP_Pts=100000
+; PP  Trading Sessions  PP
+Sess_Enable=true
+Sess_EndMode=0
+Sess1_Enable=false
+Sess1_StartHHMM=0
+Sess1_StartMin=0
+Sess1_EndHHMM=200
+Sess1_EndMin=0
+Sess2_Enable=true
+Sess2_StartHHMM=200
+Sess2_StartMin=0
+Sess2_EndHHMM=2000
+Sess2_EndMin=0
+Sess3_Enable=false
+Sess3_StartHHMM=1400
+Sess3_StartMin=0
+Sess3_EndHHMM=1800
+Sess3_EndMin=0
+Sess4_Enable=false
+Sess4_StartHHMM=1400
+Sess4_StartMin=0
+Sess4_EndHHMM=2100
+Sess4_EndMin=0
+; PP  Info Panel  PP
+ShowPanel=true
+PanelX=20
+PanelY=30
+PanelFontSize=9
+PanelRefreshMs=1000`
+      },
       low: {
         name: 'Fixed 0.01 · 12% DD',
         file: 'amrax-v2-fixed-001-2-5pct-roi-12pct-dd-10m.set',
