@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMRAX · Grid Drawdown Calculator</title>
+<script>try{var t=localStorage.getItem('amrax-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{--bg:#faf8f3;--card:#fff;--card2:#f3efe4;--bd:#e2dccb;--fg:#1c1a14;--mut:#6b6556;--g1:#c9a227;--g2:#96740f;--g3:#6f560c;--gt:#6f560c;--glow:#f2e6b8;--ok:#14804f;--warn:#9a5f00;--bad:#c0392b;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0c;--card:#131317;--card2:#1a1a20;--bd:#2a2a31;--fg:#eceae4;--mut:#8d8a80;--g1:#f7e08a;--g2:#d4af37;--g3:#9a7b1c;--gt:#f7e08a;--glow:#2a2207;--ok:#5fd0a0;--warn:#e8b64a;--bad:#ff7b72;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a0a0c;--card:#131317;--card2:#1a1a20;--bd:#2a2a31;--fg:#eceae4;--mut:#8d8a80;--g1:#f7e08a;--g2:#d4af37;--g3:#9a7b1c;--gt:#f7e08a;--glow:#2a2207;--ok:#5fd0a0;--warn:#e8b64a;--bad:#ff7b72;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 50% -100px,var(--glow) 0,var(--bg) 70%) no-repeat,var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 40px;max-width:900px;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#f7e08a,#d4af37 55%,#9a7b1c);display:grid;place-items:center;color:#1a1403;font-weight:800;font-size:20px;box-shadow:0 0 24px #d4af3733}
+.name{font-size:26px;font-weight:800;letter-spacing:.18em;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.tag{color:var(--mut);font-size:12px;letter-spacing:.08em;margin-top:4px}
+.card,.mod{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{font-size:11px;color:var(--mut);display:block;margin-bottom:4px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--card2);color:var(--fg);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--g2);box-shadow:0 0 0 3px #d4af3722}
+.f label{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gt);font-size:11.5px}
+.f em{display:block;font-style:normal;color:var(--mut);font-size:11px;margin-top:3px}
+.f small{color:var(--g2);font-size:11px;margin-left:4px}
+button{padding:7px 12px;border:1px solid var(--g3);background:transparent;color:var(--gt);border-radius:999px;cursor:pointer;font-size:12px}
+button:hover{background:#d4af3718}.pre{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.th{margin-left:auto;display:flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden;background:var(--card)}
+.th button{border:0;border-radius:0;padding:6px 11px;color:var(--mut)}.th button.on{background:var(--card2);color:var(--gt);font-weight:600}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start;margin-bottom:14px}.mod{margin:0}
+.mh{display:flex;align-items:center;gap:10px}.mt{flex:1;min-width:0}.mt b{display:block;font-size:14px}.mt small{color:var(--mut);font-size:11px}
+.sw{position:relative;width:40px;height:22px;flex:none;margin:0}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;border:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--bd);transition:.15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--card);transition:.15s}
+.sw input:checked+i{background:var(--g2)}.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{box-shadow:0 0 0 3px #d4af3755}
+.chev{border:0;padding:4px 6px;color:var(--mut);font-size:15px;line-height:1;transition:transform .15s}
+.mb{display:grid;gap:12px;margin-top:12px}.mod.c .mb{display:none}.mod.c .chev{transform:rotate(-90deg)}
+.mod.off .mt{opacity:.6}.mod.off .mb{opacity:.45}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--bd);border-radius:12px;padding:12px}
+.tile small{display:block;color:var(--mut);font-size:11px;letter-spacing:.06em}
+.tile b{font-size:22px;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.w{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:500;font-size:11px;letter-spacing:.08em}tr:last-child td{border-bottom:0}
+.ok{color:var(--ok);font-weight:600}.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.lv{font-size:13px;word-break:break-word}.lv span{color:var(--mut)}.msg{color:var(--warn);font-size:13px;padding:6px 0}.n{color:var(--mut);font-size:12px}
+pre{margin:0;padding:10px;border-radius:9px;background:var(--card2);font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;user-select:all}
+@media(max-width:480px){.tile b{font-size:18px}}
+
+body{max-width:1240px;padding-top:14px}.brand{margin-bottom:12px}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px;align-items:start}.col{min-width:0}
+.col .card,.col .mod{margin-bottom:12px}.col .mods{grid-template-columns:1fr;gap:10px;margin-bottom:0}
+@media(min-width:900px){.out{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;padding-right:2px}}
+@media(max-width:899px){.app{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tb.on{background:var(--card2);color:var(--gt);font-weight:600}
+[hidden]{display:none!important}
+.out td,.out th{padding:6px 8px}.out .tiles{margin-bottom:12px}
+</style></head><body>
+<div class="brand"><div class="mark">A</div><div><div class="name">AMRAX</div><div class="tag">GRID DRAWDOWN CALCULATOR · XAUUSD</div></div>
+<div class="th" role="group" aria-label="Theme"><button data-t="auto">Auto</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div></div>
+
+<div class="app"><div class="col"><div class="card"><h2>Lot &amp; Grid Distance</h2>
+<div class="g">
+<div class="f"><label>Lot Mode</label><select id="LotMode"><option value="fixed">Fixed Lot</option><option value="seq">Lot Sequence</option><option value="cut">Martingale Cut Lot</option><option value="mart">Martingale</option></select><em>Sirf selected mode ke inputs dikhenge</em></div>
+<div class="f" id="f-fixed"><label>FixedLot</label><input id="FixedLot" type="number" step="0.01" value="0.04"><em>Fixed lot size (when mode = Manual)</em></div>
+<div class="f" id="f-s1"><label>LotSeq_StartLot</label><input id="LotSeq_StartLot" type="number" step="0.01" value="0.04"><em>Starting lot (pehli trade)</em></div>
+<div class="f" id="f-s2"><label>LotSeq_EveryNTrades</label><input id="LotSeq_EveryNTrades" type="number" value="5"><em>Lot increase after every N trades</em></div>
+<div class="f" id="f-s3"><label>LotSeq_IncreaseLot</label><input id="LotSeq_IncreaseLot" type="number" step="0.01" value="0.01"><em>Har baar itna lot add hoga</em></div>
+<div class="f" id="f-c1"><label>MartCut_StartLot</label><input id="MartCut_StartLot" type="number" min="0.01" step="0.01" value="0.01"><em>Main lot (reset isi par hota hai)</em></div>
+<div class="f" id="f-c2"><label>MartCut_EveryNTrades</label><input id="MartCut_EveryNTrades" type="number" min="1" step="1" value="1"><em>Har N trades ke baad lot barhega</em></div>
+<div class="f" id="f-c3"><label>MartCut_IncreaseLot</label><input id="MartCut_IncreaseLot" type="number" min="0.01" step="0.01" value="0.01"><em>Har baar itna lot add hoga</em></div>
+<div class="f" id="f-c4"><label>MartCut_ResetAfter</label><input id="MartCut_ResetAfter" type="number" min="1" step="1" value="5"><em>Itni trades ke baad main lot par reset</em></div>
+<div class="f" id="f-m1"><label>Mart_StartLot</label><input id="Mart_StartLot" type="number" min="0.01" step="0.01" value="0.01"><em>Pehli trade ka lot</em></div>
+<div class="f" id="f-m2"><label>Mart_Multiplier</label><input id="Mart_Multiplier" type="number" min="0.1" step="0.1" value="2"><em>Har grid ke baad lot itne se multiply hoga</em></div>
+<div class="f"><label>Grid_ManualDistance</label><input id="Grid_ManualDistance" type="number" value="1000"><small id="h_Grid_ManualDistance"></small><em>Manual grid distance in points</em></div>
+<div class="f"><label>Balance ($)</label><input id="bal" type="number" value="100000"><em>Account balance</em></div>
+<div class="f"><label>Monthly ROI % (optional)</label><input id="roi" type="number" step="any" placeholder="backtest se"><em>RR nikalne ke liye</em></div>
+</div>
+<div class="pre"><button onclick="p(.04,1000,1,500,5)">1:3 preset</button><button onclick="p(.04,1000,1,1000,3)">1:2 preset</button><button onclick="p(.01,1000,0,200,5)">Fixed $10 (old test)</button><button onclick="p(.01,500,0,200,5)">Fixed $5</button><button onclick="p(.01,100,1,100,1)">Verified test ($1/1/$1)</button></div></div>
+
+<div class="mods">
+<section class="mod" id="m-pgs"><div class="mh"><div class="mt"><b>Grid Expand Over Time</b><small>Progressive grid spacing</small></div>
+<label class="sw"><input type="checkbox" id="PGS_Enable" checked aria-label="PGS_Enable"><i></i></label><button class="chev" aria-label="Hide / show">▾</button></div>
+<div class="mb">
+<div class="f"><label>PGS_IncreasePts</label><input id="PGS_IncreasePts" type="number" value="500"><small id="h_PGS_IncreasePts"></small><em>Increase grid distance by this many points</em></div>
+<div class="f"><label>PGS_EveryNTrades</label><input id="PGS_EveryNTrades" type="number" value="5"><em>Increase after every N trades</em></div></div></section>
+
+<section class="mod" id="m-gms"><div class="mh"><div class="mt"><b>Grid Martingale Spacing</b><small>Distance multiplier</small></div>
+<label class="sw"><input type="checkbox" id="GMS_Enable" aria-label="GMS_Enable"><i></i></label><button class="chev" aria-label="Hide / show">▾</button></div>
+<div class="mb">
+<div class="f"><label>GMS_Multiplier</label><input id="GMS_Multiplier" type="number" step="0.1" value="1.2"><em>Distance multiplier applied every N trades (min 1.0)</em></div>
+<div class="f"><label>GMS_EveryNTrades</label><input id="GMS_EveryNTrades" type="number" value="5"><em>Apply the multiplier after every N trades</em></div></div></section>
+
+<section class="mod" id="m-dyn"><div class="mh"><div class="mt"><b>Grid Pause &amp; Cooldown</b><small>Dynamic grid (block / cooldown)</small></div>
+<label class="sw"><input type="checkbox" id="DynGrid_Enable" aria-label="DynGrid_Enable"><i></i></label><button class="chev" aria-label="Hide / show">▾</button></div>
+<div class="mb">
+<div class="f"><label>DynGrid_MaxTrades</label><input id="DynGrid_MaxTrades" type="number" value="5"><em>Max trades before cooldown pause</em></div>
+<div class="f"><label>DynGrid_CooldownPts</label><input id="DynGrid_CooldownPts" type="number" value="10000"><small id="h_DynGrid_CooldownPts"></small><em>Cooldown: wait until price moves this far</em></div></div></section>
+
+</div>
+
+</div><div class="col out"><div id="msg"></div>
+<div class="tiles"><div class="tile"><small>DD @ $500</small><b id="t1">—</b></div><div class="tile"><small>TRADES @ $500</small><b id="t2">—</b></div><div class="tile"><small>RR (ROI : DD)</small><b id="t3">—</b></div></div>
+
+<div class="card"><h2>Move table</h2><div class="w"><table><thead><tr><th>MOVE</th><th>TRADES</th><th>LOTS</th><th>DD $</th><th>DD %</th></tr></thead><tbody id="t"></tbody></table></div></div>
+<div class="card"><h2>Custom move</h2><div class="g"><div class="f"><label>Move ($)</label><input id="cm" type="number" step="any" placeholder="e.g. 1500"></div></div>
+<div class="w" style="margin-top:8px"><table><tbody id="ct"></tbody></table></div></div>
+<div class="card"><div class="tabs"><button class="tb on" data-p="lv">Entry check</button><button class="tb" data-p="sf">Set file (EA inputs)</button></div>
+<div id="p-lv"><div class="lv" id="lv"></div><div class="n" style="margin-top:8px">Pehli 12 entries ki distance (pehli trade = 0), bracket mein lot. Backtest journal ke entry prices se compare karein.</div></div>
+<div id="p-sf" hidden><pre id="sf"></pre><div class="n" style="margin-top:8px">Pehli 3 lines calculator se match ke liye hain, baki aapke inputs hain.</div></div></div></div></div>
+<div class="n">Model: sell/buy grid, price sirf ek taraf. 0.01 lot = 1 oz. Lot(n) = FixedLot + floor(n/N) × LotSeq_IncreaseLot (Lot Sequence). Martingale: Lot(n) = StartLot × Multiplier^n. Martingale Cut: Lot(n) = StartLot + floor((n mod ResetAfter)/N) × IncreaseLot. Gap = (base + progressive) × multiplier^step. ROI backtest se aata hai. RR = ROI ÷ DD@$500.</div>
+
+<script>
+const $=i=>document.getElementById(i),CAP=5000;
+const num=i=>{const v=parseFloat($(i).value);return isFinite(v)?v:NaN};
+const EN={pgs:'PGS_Enable',gms:'GMS_Enable',dyn:'DynGrid_Enable'};
+let CFG={gm:false,dy:false,lq:false,cut:false,cr:5,l:0,ln:1,ls:0};
+const lotAt=k=>{if(CFG.mm)return Math.round(CFG.l*Math.pow(CFG.mm,k)*100+1e-7)/100;const i=CFG.cut?k%CFG.cr:k;return CFG.lq||CFG.cut?CFG.l+Math.floor(i/CFG.ln)*CFG.ls:CFG.l};
+function dd_(a,N,st,idx){let d=N>0?a+Math.floor(idx/N)*st:a;if(CFG.gm){const k=Math.floor(idx/CFG.gx);if(k>0)d*=Math.pow(CFG.gk,k)}return d}
+function sim(a,N,st,M,keep){const lv=[0];let bc=1,d=0;
+ while(lv.length<CAP){let x;const last=lv[lv.length-1];
+  if(CFG.dy&&bc>=CFG.dm){x=last+Math.max(CFG.dc,dd_(a,N,st,0));bc=0}
+  else x=last+dd_(a,N,st,CFG.dy?bc:lv.length);
+  if(!(x>last)||x>M)break;lv.push(x);bc++}
+ let tl=0;for(let k=0;k<lv.length;k++){const L=lotAt(k);d+=(M-lv[k])*L;tl+=L}
+ return{t:lv.length,tl:tl,d:d,lv:keep?lv.slice(0,12):null,cap:lv.length>=CAP}}
+function sync(m,auto){const on=$(EN[m]).checked,el=$('m-'+m);el.classList.toggle('off',!on);if(auto)el.classList.toggle('c',!on);
+ el.querySelector('.chev').setAttribute('aria-expanded',!el.classList.contains('c'))}
+function p(l,d,on,inc,n){$('FixedLot').value=l;$('Grid_ManualDistance').value=d;$('PGS_Enable').checked=!!on;$('PGS_IncreasePts').value=inc;$('PGS_EveryNTrades').value=n;
+ $('GMS_Enable').checked=false;$('DynGrid_Enable').checked=false;$('LotMode').value='fixed';Object.keys(EN).forEach(m=>sync(m,true));r()}
+const fm=x=>'$'+Math.round(x).toLocaleString(),cl=x=>x>30?'bad':x>20?'warn':'ok';
+function hint(id){const v=num(id);$('h_'+id).textContent=isFinite(v)?'= $'+(v/100).toFixed(2):''}
+function r(){
+ ['Grid_ManualDistance','PGS_IncreasePts','DynGrid_CooldownPts'].forEach(hint);
+ ['f-fixed'].forEach(i=>$(i).style.display=$('LotMode').value==='seq'?'none':'');['f-s1','f-s2','f-s3'].forEach(i=>$(i).style.display=$('LotMode').value==='seq'?'':'none');
+ ['f-c1','f-c2','f-c3','f-c4'].forEach(i=>$(i).style.display=$('LotMode').value==='cut'?'':'none');
+ ['f-m1','f-m2'].forEach(i=>$(i).style.display=$('LotMode').value==='mart'?'':'none');
+ $('f-fixed').style.display=$('LotMode').value==='fixed'?'':'none';
+ const mt=$('LotMode').value==='mart',sq=$('LotMode').value==='seq',ct=$('LotMode').value==='cut',pre=ct?'MartCut_':'LotSeq_',lotId=mt?'Mart_StartLot':ct?'MartCut_StartLot':sq?'LotSeq_StartLot':'FixedLot',l=num(lotId),b=num('bal'),a=num('Grid_ManualDistance')/100,ro=num('roi');
+ const pg=$('PGS_Enable').checked,N=pg?Math.max(1,Math.floor(num('PGS_EveryNTrades'))||1):0,st=pg?(num('PGS_IncreasePts')||0)/100:0;
+ CFG={gm:$('GMS_Enable').checked,gx:Math.max(1,Math.floor(num('GMS_EveryNTrades'))||1),gk:Math.max(1,num('GMS_Multiplier')||1),
+  mm:mt?Math.max(1,num('Mart_Multiplier')||1):0,lq:sq,cut:ct,cr:Math.max(1,Math.floor(num('MartCut_ResetAfter'))||1),ln:Math.max(1,Math.floor(num(pre+'EveryNTrades'))||1),ls:Math.max(0,num(pre+'IncreaseLot')||0),l:l,
+  dy:$('DynGrid_Enable').checked,dm:Math.max(1,Math.floor(num('DynGrid_MaxTrades'))||1),dc:(num('DynGrid_CooldownPts')||0)/100};
+ const sf=['// calculator match: HMC_Enable=false, Dual_Enable=false','LotMode=LOT_MANUAL','Grid_Mode=GRID_MANUAL','FixedLot='+$(lotId).value,'Grid_ManualDistance='+$('Grid_ManualDistance').value,
+  'PGS_Enable='+pg,'PGS_IncreasePts='+$('PGS_IncreasePts').value,'PGS_EveryNTrades='+$('PGS_EveryNTrades').value,
+  'GMS_Enable='+CFG.gm,'GMS_Multiplier='+$('GMS_Multiplier').value,'GMS_EveryNTrades='+$('GMS_EveryNTrades').value,
+  'DynGrid_Enable='+CFG.dy,'DynGrid_MaxTrades='+$('DynGrid_MaxTrades').value,'DynGrid_CooldownPts='+$('DynGrid_CooldownPts').value,
+  'LotSeq_Enable='+CFG.lq,'LotSeq_EveryNTrades='+$('LotSeq_EveryNTrades').value,'LotSeq_IncreaseLot='+$('LotSeq_IncreaseLot').value,
+  'Mart_Enable='+mt,'Mart_Multiplier='+$('Mart_Multiplier').value,
+  'MartCut_Enable='+ct,...['StartLot','EveryNTrades','IncreaseLot','ResetAfter'].map(k=>'MartCut_'+k+'='+$('MartCut_'+k).value)];
+ $('sf').textContent=sf.join('\n');
+ if(!(l>0)||!(b>0)||!(a>0)){$('msg').innerHTML='<div class="msg">FixedLot, Balance aur Grid_ManualDistance (0 se bara) daalein.</div>';
+  $('t').innerHTML='';['t1','t2','t3'].forEach(i=>$(i).textContent='—');$('lv').textContent='—';$('ct').innerHTML='';return}
+ $('msg').innerHTML='';const oz=l*100;let h='';
+ for(const M of [100,200,300,400,500,700,1000]){const q=sim(a,N,st,M),D=q.d*100,pc=D/b*100;
+  h+=`<tr><td>$${M}</td><td>${q.t}${q.cap?'+':''}</td><td>${q.tl.toFixed(2)}</td><td>${fm(D)}</td><td class="${cl(pc)}">${pc.toFixed(1)}%</td></tr>`}
+ $('t').innerHTML=h;
+ const q5=sim(a,N,st,500,true),dd5=q5.d*100/b*100;
+ $('t1').textContent=dd5.toFixed(1)+'%';$('t2').textContent=q5.t+(q5.cap?'+':'');$('t3').textContent=ro>0?'1:'+(dd5/ro).toFixed(2):'—';
+ $('lv').innerHTML=q5.lv.map((x,i)=>(i?'<span> → </span>':'')+'$'+(+x.toFixed(2))+'<span> ('+lotAt(i).toFixed(2)+')</span>').join('');
+ const M=num('cm');
+ if(M>0){const c=sim(a,N,st,M),D=c.d*100,pc=D/b*100;
+  $('ct').innerHTML=`<tr><td>Move $${M}</td><td>${c.t}${c.cap?'+':''} trades</td><td>${c.tl.toFixed(2)} lots</td><td>${fm(D)}</td><td class="${cl(pc)}">${pc.toFixed(1)}%</td></tr>`}
+ else $('ct').innerHTML='<tr><td class="n">Move daalein, result yahan aayega.</td></tr>'}
+document.querySelectorAll('input,select').forEach(e=>{e.oninput=r;e.onchange=r});
+Object.keys(EN).forEach(m=>{const el=$('m-'+m);$(EN[m]).addEventListener('change',()=>sync(m,true));
+ el.querySelector('.chev').onclick=()=>{el.classList.toggle('c');el.querySelector('.chev').setAttribute('aria-expanded',!el.classList.contains('c'))};sync(m,true)});
+function setTheme(t){const h=document.documentElement;if(t==='light'||t==='dark')h.setAttribute('data-theme',t);else h.removeAttribute('data-theme');
+ document.querySelectorAll('.th button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ try{localStorage.setItem('amrax-theme',t)}catch(e){}}
+let sv='auto';try{sv=localStorage.getItem('amrax-theme')||'auto'}catch(e){}
+document.querySelectorAll('.th button').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));setTheme(sv);r();
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x===b));
+ $('p-lv').hidden=b.dataset.p!=='lv';$('p-sf').hidden=b.dataset.p!=='sf'});
+</script></body></html>
